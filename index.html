@@ -1,0 +1,869 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#08140e">
+
+<title>FarmArms | Livestock Investment</title>
+
+<style>
+
+:root {
+
+  --green:#10291b;
+
+  --dark:#08140e;
+
+  --gold:#d9b45c;
+
+  --white:#f5f5ed;
+
+  --muted:#a9b6aa;
+
+  --panel:#14251b;
+
+}
+
+* {
+
+  margin:0;
+
+  padding:0;
+
+  box-sizing:border-box;
+
+  scroll-behavior:smooth;
+
+}
+
+body {
+
+  font-family:Arial,sans-serif;
+
+  background:var(--dark);
+
+  color:var(--white);
+
+  line-height:1.6;
+
+}
+
+header {
+
+  background:#0b1b12;
+
+  border-bottom:1px solid #293b2e;
+
+  padding:18px 6%;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  position:sticky;
+
+  top:0;
+
+  z-index:10;
+
+}
+
+.logo {
+
+  font-size:25px;
+
+  font-weight:800;
+
+  color:var(--gold);
+
+  letter-spacing:1px;
+
+}
+
+nav {
+
+  display:flex;
+
+  gap:22px;
+
+}
+
+nav a {
+
+  color:white;
+
+  text-decoration:none;
+
+  font-size:14px;
+
+}
+
+nav a:hover {
+
+  color:var(--gold);
+
+}
+
+.hero {
+
+  min-height:590px;
+
+  padding:100px 7%;
+
+  display:flex;
+
+  align-items:center;
+
+  background:linear-gradient(90deg,#08140e 20%,rgba(8,20,14,.83)),
+
+  url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600')
+
+  center/cover;
+
+}
+
+.hero-content {
+
+  max-width:650px;
+
+}
+
+.tag {
+
+  color:var(--gold);
+
+  letter-spacing:3px;
+
+  font-size:12px;
+
+  font-weight:bold;
+
+}
+
+h1 {
+
+  font-size:clamp(38px,6vw,65px);
+
+  line-height:1.12;
+
+  margin:20px 0;
+
+}
+
+h1 span {
+
+  color:var(--gold);
+
+}
+
+.hero p {
+
+  color:#d0d8d0;
+
+  font-size:17px;
+
+  max-width:550px;
+
+}
+
+.btn {
+
+  display:inline-block;
+
+  background:var(--gold);
+
+  color:#102016;
+
+  padding:14px 25px;
+
+  border:0;
+
+  border-radius:5px;
+
+  font-weight:bold;
+
+  text-decoration:none;
+
+  cursor:pointer;
+
+  margin-top:25px;
+
+}
+
+.btn:hover {
+
+  background:#f0d28a;
+
+}
+
+section {
+
+  padding:75px 7%;
+
+}
+
+.section-heading {
+
+  text-align:center;
+
+  margin-bottom:40px;
+
+}
+
+.section-heading h2 {
+
+  font-size:34px;
+
+  margin-bottom:10px;
+
+}
+
+.section-heading p {
+
+  color:var(--muted);
+
+}
+
+.features {
+
+  display:grid;
+
+  grid-template-columns:repeat(3,1fr);
+
+  gap:20px;
+
+}
+
+.feature {
+
+  background:var(--panel);
+
+  padding:30px;
+
+  border:1px solid #2b4030;
+
+  border-radius:10px;
+
+}
+
+.feature h3 {
+
+  color:var(--gold);
+
+  margin-bottom:12px;
+
+}
+
+.feature p {
+
+  color:var(--muted);
+
+}
+
+.plans {
+
+  background:#0d1d13;
+
+}
+
+.plan-grid {
+
+  display:grid;
+
+  grid-template-columns:repeat(4,1fr);
+
+  gap:18px;
+
+}
+
+.plan {
+
+  background:var(--panel);
+
+  border:1px solid #304333;
+
+  border-radius:12px;
+
+  overflow:hidden;
+
+  text-align:center;
+
+}
+
+.plan img {
+
+  width:100%;
+
+  height:175px;
+
+  object-fit:cover;
+
+}
+
+.plan-content {
+
+  padding:23px 15px;
+
+}
+
+.plan h3 {
+
+  color:var(--gold);
+
+  font-size:21px;
+
+  margin-bottom:10px;
+
+}
+
+.plan p {
+
+  color:var(--muted);
+
+  font-size:14px;
+
+}
+
+.plan button {
+
+  margin-top:18px;
+
+  padding:11px 18px;
+
+  background:transparent;
+
+  border:1px solid var(--gold);
+
+  color:var(--gold);
+
+  border-radius:5px;
+
+  cursor:pointer;
+
+}
+
+.plan button:hover {
+
+  background:var(--gold);
+
+  color:#102016;
+
+}
+
+.notice {
+
+  margin-top:30px;
+
+  padding:18px;
+
+  background:#1d2a1d;
+
+  border-left:3px solid var(--gold);
+
+  color:#d3ddd1;
+
+  font-size:13px;
+
+}
+
+.about {
+
+  text-align:center;
+
+  max-width:850px;
+
+  margin:auto;
+
+}
+
+.about p {
+
+  color:var(--muted);
+
+  margin-top:15px;
+
+}
+
+.contact {
+
+  background:#10251a;
+
+  text-align:center;
+
+}
+
+.contact p {
+
+  color:var(--muted);
+
+}
+
+footer {
+
+  padding:30px 7%;
+
+  background:#050c08;
+
+  text-align:center;
+
+  color:#9aa99c;
+
+  font-size:13px;
+
+}
+
+footer a {
+
+  color:var(--gold);
+
+  text-decoration:none;
+
+}
+
+.modal {
+
+  display:none;
+
+  position:fixed;
+
+  inset:0;
+
+  z-index:30;
+
+  background:#000c;
+
+  align-items:center;
+
+  justify-content:center;
+
+  padding:20px;
+
+}
+
+.modal-box {
+
+  background:#14251b;
+
+  border:1px solid var(--gold);
+
+  border-radius:12px;
+
+  padding:30px;
+
+  max-width:430px;
+
+  width:100%;
+
+}
+
+.modal-box h2 {
+
+  color:var(--gold);
+
+  margin-bottom:15px;
+
+}
+
+.modal-box p {
+
+  color:var(--muted);
+
+}
+
+.close {
+
+  float:right;
+
+  color:white;
+
+  background:none;
+
+  border:0;
+
+  font-size:25px;
+
+  cursor:pointer;
+
+}
+
+@media(max-width:850px) {
+
+  .plan-grid {
+
+    grid-template-columns:repeat(2,1fr);
+
+  }
+
+  .features {
+
+    grid-template-columns:1fr;
+
+  }
+
+}
+
+@media(max-width:550px) {
+
+  header {
+
+    padding:15px 4%;
+
+  }
+
+  .logo {
+
+    font-size:21px;
+
+  }
+
+  nav {
+
+    gap:10px;
+
+  }
+
+  nav a {
+
+    font-size:11px;
+
+  }
+
+  .hero {
+
+    min-height:520px;
+
+    padding:75px 6%;
+
+  }
+
+  section {
+
+    padding:60px 5%;
+
+  }
+
+  .plan-grid {
+
+    grid-template-columns:1fr;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">FarmArms.</div>
+
+  <nav>
+
+    <a href="#home">Home</a>
+
+    <a href="#plans">Livestock</a>
+
+    <a href="#about">About</a>
+
+    <a href="#contact">Contact</a>
+
+  </nav>
+
+</header>
+
+<main>
+
+<section class="hero" id="home">
+
+  <div class="hero-content">
+
+    <div class="tag">AGRICULTURE • LIVESTOCK • OPPORTUNITY</div>
+
+    <h1>Growing Opportunities Through <span>Livestock.</span></h1>
+
+    <p>
+
+      Welcome to FarmArms, a livestock-focused platform
+
+      connecting people with agricultural opportunities.
+
+      Discover our livestock categories and learn more
+
+      about our plans.
+
+    </p>
+
+    <a href="#plans" class="btn">Explore Livestock</a>
+
+  </div>
+
+</section>
+
+<section>
+
+  <div class="section-heading">
+
+    <h2>Why FarmArms?</h2>
+
+    <p>Building a better connection with agriculture.</p>
+
+  </div>
+
+  <div class="features">
+
+    <div class="feature">
+
+      <h3>🌱 Agricultural Focus</h3>
+
+      <p>Explore opportunities connected to livestock farming.</p>
+
+    </div>
+
+    <div class="feature">
+
+      <h3>🐄 Livestock Variety</h3>
+
+      <p>Discover cattle, goats, sheep and poultry categories.</p>
+
+    </div>
+
+    <div class="feature">
+
+      <h3>🔒 Transparency</h3>
+
+      <p>Clear information about plans, payment processes and terms.</p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="plans" id="plans">
+
+  <div class="section-heading">
+
+    <h2>Explore Our Livestock</h2>
+
+    <p>Discover the four categories available on FarmArms.</p>
+
+  </div>
+
+  <div class="plan-grid">
+
+    <div class="plan">
+
+      <img src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=600" alt="Cattle">
+
+      <div class="plan-content">
+
+        <h3>Cattle Farming</h3>
+
+        <p>Explore our cattle farming category and its agricultural opportunities.</p>
+
+        <button onclick="showPlan('Cattle Farming')">View Details</button>
+
+      </div>
+
+    </div>
+
+    <div class="plan">
+
+      <img src="https://images.unsplash.com/photo-1524024973431-2ad916746881?w=600" alt="Goats">
+
+      <div class="plan-content">
+
+        <h3>Goat Farming</h3>
+
+        <p>Discover our goat farming category and available information.</p>
+
+        <button onclick="showPlan('Goat Farming')">View Details</button>
+
+      </div>
+
+    </div>
+
+    <div class="plan">
+
+      <img src="https://images.unsplash.com/photo-1484557985045-edf25e08da73?w=600" alt="Sheep">
+
+      <div class="plan-content">
+
+        <h3>Sheep Farming</h3>
+
+        <p>Learn about sheep farming and its agricultural potential.</p>
+
+        <button onclick="showPlan('Sheep Farming')">View Details</button>
+
+      </div>
+
+    </div>
+
+    <div class="plan">
+
+      <img src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=600" alt="Poultry">
+
+      <div class="plan-content">
+
+        <h3>Poultry Farming</h3>
+
+        <p>Explore poultry farming and the different opportunities it offers.</p>
+
+        <button onclick="showPlan('Poultry Farming')">View Details</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="notice">
+
+    <strong>Important:</strong> Investment amounts, durations,
+
+    operational arrangements and any potential returns are
+
+    pending confirmation. No profit or return is guaranteed.
+
+    Do not make payments until the relevant terms have been
+
+    published and verified.
+
+  </div>
+
+</section>
+
+<section id="about">
+
+  <div class="about">
+
+    <div class="section-heading">
+
+      <h2>About FarmArms</h2>
+
+    </div>
+
+    <p>
+
+      FarmArms is a livestock-focused agricultural platform
+
+      designed to make livestock opportunities easier to
+
+      explore and understand.
+
+    </p>
+
+    <p>
+
+      Our focus is on transparency, responsible agricultural
+
+      development and clear communication with our customers.
+
+    </p>
+
+  </div>
+
+</section>
+
+<section class="contact" id="contact">
+
+  <div class="section-heading">
+
+    <h2>Connect With FarmArms</h2>
+
+    <p>Have questions? Our customer support section is coming soon.</p>
+
+    <a href="#home" class="btn">Back to Home</a>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+
+  <div class="logo">FarmArms.</div>
+
+  <p>Growing Opportunities. Building Agriculture.</p>
+
+  <p>© 2026 FarmArms. All Rights Reserved.</p>
+
+  <p>Terms & Conditions | Privacy Policy | Payment Policy</p>
+
+  <p>All investment terms are subject to confirmation.</p>
+
+</footer>
+
+<div class="modal" id="planModal">
+
+  <div class="modal-box">
+
+    <button class="close" onclick="closePlan()">×</button>
+
+    <h2 id="planTitle">Livestock Details</h2>
+
+    <p>
+
+      Thank you for your interest in FarmArms.
+
+      Details, investment terms, minimum amounts and
+
+      payment arrangements for this category are
+
+      currently being prepared.
+
+    </p>
+
+    <p style="margin-top:15px;color:#d9b45c">
+
+      Investment terms pending confirmation.
+
+    </p>
+
+    <button class="btn" onclick="closePlan()">Close</button>
+
+  </div>
+
+</div>
+
+<script>
+
+function showPlan(name) {
+
+  document.getElementById("planTitle").textContent = name;
+
+  document.getElementById("planModal").style.display = "flex";
+
+}
+
+function closePlan() {
+
+  document.getElementById("planModal").style.display = "none";
+
+}
+
+document.getElementById("planModal").addEventListener("click", function(e) {
+
+  if(e.target === this) closePlan();
+
+});
+
+</script>
+
+</body>
+
+</html>
