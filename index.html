@@ -10,557 +10,181 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="theme-color" content="#08140e">
-
-<title>FarmArms | Livestock Investment</title>
+<title>FARMARMS | Livestock Participation</title>
 
 <style>
 
 :root {
 
-  --green:#10291b;
+  --gold: #d6ad55;
 
-  --dark:#08140e;
+  --bg: #08090b;
 
-  --gold:#d9b45c;
+  --panel: #141519;
 
-  --white:#f5f5ed;
+  --line: #292b30;
 
-  --muted:#a9b6aa;
-
-  --panel:#14251b;
+  --muted: #a9adb6;
 
 }
 
-* {
-
-  margin:0;
-
-  padding:0;
-
-  box-sizing:border-box;
-
-  scroll-behavior:smooth;
-
-}
+* { box-sizing: border-box; }
 
 body {
 
-  font-family:Arial,sans-serif;
+  margin: 0;
 
-  background:var(--dark);
+  background: var(--bg);
 
-  color:var(--white);
+  color: white;
 
-  line-height:1.6;
+  font-family: Arial, sans-serif;
+
+}
+
+header, main, footer {
+
+  max-width: 1050px;
+
+  margin: auto;
+
+  padding: 22px;
 
 }
 
 header {
 
-  background:#0b1b12;
+  display: flex;
 
-  border-bottom:1px solid #293b2e;
+  justify-content: space-between;
 
-  padding:18px 6%;
+  align-items: center;
 
-  display:flex;
+  border-bottom: 1px solid var(--line);
 
-  align-items:center;
+  flex-wrap: wrap;
 
-  justify-content:space-between;
-
-  position:sticky;
-
-  top:0;
-
-  z-index:10;
+  gap: 12px;
 
 }
 
-.logo {
+.brand {
 
-  font-size:25px;
+  color: var(--gold);
 
-  font-weight:800;
+  font-size: 24px;
 
-  color:var(--gold);
-
-  letter-spacing:1px;
-
-}
-
-nav {
-
-  display:flex;
-
-  gap:22px;
+  font-weight: bold;
 
 }
 
 nav a {
 
-  color:white;
+  color: white;
 
-  text-decoration:none;
+  text-decoration: none;
 
-  font-size:14px;
-
-}
-
-nav a:hover {
-
-  color:var(--gold);
+  margin: 0 5px;
 
 }
 
-.hero {
+.hero { padding: 55px 22px; }
 
-  min-height:590px;
+.hero h1 {
 
-  padding:100px 7%;
+  font-size: clamp(34px, 6vw, 58px);
 
-  display:flex;
-
-  align-items:center;
-
-  background:linear-gradient(90deg,#08140e 20%,rgba(8,20,14,.83)),
-
-  url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600')
-
-  center/cover;
+  max-width: 700px;
 
 }
 
-.hero-content {
+.gold { color: var(--gold); }
 
-  max-width:650px;
+.muted { color: var(--muted); }
 
-}
+.grid {
 
-.tag {
+  display: grid;
 
-  color:var(--gold);
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
 
-  letter-spacing:3px;
-
-  font-size:12px;
-
-  font-weight:bold;
+  gap: 16px;
 
 }
 
-h1 {
+.card {
 
-  font-size:clamp(38px,6vw,65px);
+  background: var(--panel);
 
-  line-height:1.12;
+  border: 1px solid var(--line);
 
-  margin:20px 0;
+  border-radius: 14px;
 
-}
+  padding: 20px;
 
-h1 span {
-
-  color:var(--gold);
+  margin: 12px 0;
 
 }
 
-.hero p {
+button {
 
-  color:#d0d8d0;
+  background: var(--gold);
 
-  font-size:17px;
+  color: #171717;
 
-  max-width:550px;
+  border: 0;
 
-}
+  border-radius: 8px;
 
-.btn {
+  padding: 13px 17px;
 
-  display:inline-block;
+  font-weight: bold;
 
-  background:var(--gold);
-
-  color:#102016;
-
-  padding:14px 25px;
-
-  border:0;
-
-  border-radius:5px;
-
-  font-weight:bold;
-
-  text-decoration:none;
-
-  cursor:pointer;
-
-  margin-top:25px;
+  cursor: pointer;
 
 }
 
-.btn:hover {
+.ghost {
 
-  background:#f0d28a;
+  background: #25272d;
 
-}
-
-section {
-
-  padding:75px 7%;
+  color: white;
 
 }
 
-.section-heading {
+.field {
 
-  text-align:center;
+  width: 100%;
 
-  margin-bottom:40px;
+  padding: 13px;
 
-}
+  margin: 8px 0 15px;
 
-.section-heading h2 {
+  background: #090a0d;
 
-  font-size:34px;
+  border: 1px solid var(--line);
 
-  margin-bottom:10px;
+  border-radius: 8px;
 
-}
-
-.section-heading p {
-
-  color:var(--muted);
+  color: white;
 
 }
 
-.features {
+section { margin: 35px 0; }
 
-  display:grid;
-
-  grid-template-columns:repeat(3,1fr);
-
-  gap:20px;
-
-}
-
-.feature {
-
-  background:var(--panel);
-
-  padding:30px;
-
-  border:1px solid #2b4030;
-
-  border-radius:10px;
-
-}
-
-.feature h3 {
-
-  color:var(--gold);
-
-  margin-bottom:12px;
-
-}
-
-.feature p {
-
-  color:var(--muted);
-
-}
-
-.plans {
-
-  background:#0d1d13;
-
-}
-
-.plan-grid {
-
-  display:grid;
-
-  grid-template-columns:repeat(4,1fr);
-
-  gap:18px;
-
-}
-
-.plan {
-
-  background:var(--panel);
-
-  border:1px solid #304333;
-
-  border-radius:12px;
-
-  overflow:hidden;
-
-  text-align:center;
-
-}
-
-.plan img {
-
-  width:100%;
-
-  height:175px;
-
-  object-fit:cover;
-
-}
-
-.plan-content {
-
-  padding:23px 15px;
-
-}
-
-.plan h3 {
-
-  color:var(--gold);
-
-  font-size:21px;
-
-  margin-bottom:10px;
-
-}
-
-.plan p {
-
-  color:var(--muted);
-
-  font-size:14px;
-
-}
-
-.plan button {
-
-  margin-top:18px;
-
-  padding:11px 18px;
-
-  background:transparent;
-
-  border:1px solid var(--gold);
-
-  color:var(--gold);
-
-  border-radius:5px;
-
-  cursor:pointer;
-
-}
-
-.plan button:hover {
-
-  background:var(--gold);
-
-  color:#102016;
-
-}
-
-.notice {
-
-  margin-top:30px;
-
-  padding:18px;
-
-  background:#1d2a1d;
-
-  border-left:3px solid var(--gold);
-
-  color:#d3ddd1;
-
-  font-size:13px;
-
-}
-
-.about {
-
-  text-align:center;
-
-  max-width:850px;
-
-  margin:auto;
-
-}
-
-.about p {
-
-  color:var(--muted);
-
-  margin-top:15px;
-
-}
-
-.contact {
-
-  background:#10251a;
-
-  text-align:center;
-
-}
-
-.contact p {
-
-  color:var(--muted);
-
-}
+a { color: var(--gold); }
 
 footer {
 
-  padding:30px 7%;
+  border-top: 1px solid var(--line);
 
-  background:#050c08;
-
-  text-align:center;
-
-  color:#9aa99c;
-
-  font-size:13px;
-
-}
-
-footer a {
-
-  color:var(--gold);
-
-  text-decoration:none;
-
-}
-
-.modal {
-
-  display:none;
-
-  position:fixed;
-
-  inset:0;
-
-  z-index:30;
-
-  background:#000c;
-
-  align-items:center;
-
-  justify-content:center;
-
-  padding:20px;
-
-}
-
-.modal-box {
-
-  background:#14251b;
-
-  border:1px solid var(--gold);
-
-  border-radius:12px;
-
-  padding:30px;
-
-  max-width:430px;
-
-  width:100%;
-
-}
-
-.modal-box h2 {
-
-  color:var(--gold);
-
-  margin-bottom:15px;
-
-}
-
-.modal-box p {
-
-  color:var(--muted);
-
-}
-
-.close {
-
-  float:right;
-
-  color:white;
-
-  background:none;
-
-  border:0;
-
-  font-size:25px;
-
-  cursor:pointer;
-
-}
-
-@media(max-width:850px) {
-
-  .plan-grid {
-
-    grid-template-columns:repeat(2,1fr);
-
-  }
-
-  .features {
-
-    grid-template-columns:1fr;
-
-  }
-
-}
-
-@media(max-width:550px) {
-
-  header {
-
-    padding:15px 4%;
-
-  }
-
-  .logo {
-
-    font-size:21px;
-
-  }
-
-  nav {
-
-    gap:10px;
-
-  }
-
-  nav a {
-
-    font-size:11px;
-
-  }
-
-  .hero {
-
-    min-height:520px;
-
-    padding:75px 6%;
-
-  }
-
-  section {
-
-    padding:60px 5%;
-
-  }
-
-  .plan-grid {
-
-    grid-template-columns:1fr;
-
-  }
+  color: var(--muted);
 
 }
 
 </style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 </head>
 
@@ -568,15 +192,15 @@ footer a {
 
 <header>
 
-  <div class="logo">FarmArms.</div>
+  <div class="brand">FARMARMS</div>
 
   <nav>
 
     <a href="#home">Home</a>
 
-    <a href="#plans">Livestock</a>
+    <a href="#projects">Projects</a>
 
-    <a href="#about">About</a>
+    <a href="#account">Account</a>
 
     <a href="#contact">Contact</a>
 
@@ -588,207 +212,121 @@ footer a {
 
 <section class="hero" id="home">
 
-  <div class="hero-content">
+  <p class="gold">LIVESTOCK PARTICIPATION PLATFORM</p>
 
-    <div class="tag">AGRICULTURE • LIVESTOCK • OPPORTUNITY</div>
+  <h1>Invest in Livestock. Build a Sustainable Future.</h1>
 
-    <h1>Growing Opportunities Through <span>Livestock.</span></h1>
+  <p class="muted">
 
-    <p>
+    Explore livestock projects, review their terms and
 
-      Welcome to FarmArms, a livestock-focused platform
+    follow your participation through your personal account.
 
-      connecting people with agricultural opportunities.
+  </p>
 
-      Discover our livestock categories and learn more
+  <a href="#projects"><button>Explore Projects</button></a>
 
-      about our plans.
+  <a href="#account"><button class="ghost">Customer Portal</button></a>
+
+</section>
+
+<section id="projects">
+
+  <h2>Our Livestock Projects</h2>
+
+  <p class="muted">
+
+    Project availability and participation terms are subject
+
+    to administrator confirmation.
+
+  </p>
+
+  <div id="projectsList" class="grid">
+
+    <div class="card">
+
+      <h3>Projects loading...</h3>
+
+      <p class="muted">Connect the FARMARMS database to display projects.</p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="account" class="grid">
+
+  <div class="card">
+
+    <h2>Customer Registration / Login</h2>
+
+    <label>Full Name</label>
+
+    <input id="name" class="field" placeholder="Enter your full name">
+
+    <label>Phone Number</label>
+
+    <input id="phone" class="field" placeholder="Enter your phone number">
+
+    <label>Email Address</label>
+
+    <input id="email" class="field" type="email" placeholder="Enter your email">
+
+    <label>Password</label>
+
+    <input id="password" class="field" type="password" placeholder="Enter password">
+
+    <button onclick="signup()">Create Account</button>
+
+    <button class="ghost" onclick="login()">Sign In</button>
+
+    <p id="authMsg" class="muted"></p>
+
+  </div>
+
+  <div class="card">
+
+    <h2>My Account</h2>
+
+    <p id="accountInfo" class="muted">
+
+      Sign in to view your account and applications.
 
     </p>
 
-    <a href="#plans" class="btn">Explore Livestock</a>
+    <div id="myApplications"></div>
+
+    <button class="ghost" onclick="logout()">Sign Out</button>
 
   </div>
 
 </section>
 
-<section>
+<section id="contact" class="card">
 
-  <div class="section-heading">
+  <h2>Contact FARMARMS</h2>
 
-    <h2>Why FarmArms?</h2>
+  <p>Customer Support</p>
 
-    <p>Building a better connection with agriculture.</p>
+  <p>
 
-  </div>
+    <a href="mailto:ziddrisu341@gmail.com">
 
-  <div class="features">
+      ziddrisu341@gmail.com
 
-    <div class="feature">
+    </a>
 
-      <h3>🌱 Agricultural Focus</h3>
+  </p>
 
-      <p>Explore opportunities connected to livestock farming.</p>
+  <p class="muted">
 
-    </div>
+    Please review all project terms, risks and payment conditions
 
-    <div class="feature">
+    before participating. Returns are not guaranteed.
 
-      <h3>🐄 Livestock Variety</h3>
-
-      <p>Discover cattle, goats, sheep and poultry categories.</p>
-
-    </div>
-
-    <div class="feature">
-
-      <h3>🔒 Transparency</h3>
-
-      <p>Clear information about plans, payment processes and terms.</p>
-
-    </div>
-
-  </div>
-
-</section>
-
-<section class="plans" id="plans">
-
-  <div class="section-heading">
-
-    <h2>Explore Our Livestock</h2>
-
-    <p>Discover the four categories available on FarmArms.</p>
-
-  </div>
-
-  <div class="plan-grid">
-
-    <div class="plan">
-
-      <img src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=600" alt="Cattle">
-
-      <div class="plan-content">
-
-        <h3>Cattle Farming</h3>
-
-        <p>Explore our cattle farming category and its agricultural opportunities.</p>
-
-        <button onclick="showPlan('Cattle Farming')">View Details</button>
-
-      </div>
-
-    </div>
-
-    <div class="plan">
-
-      <img src="https://images.unsplash.com/photo-1524024973431-2ad916746881?w=600" alt="Goats">
-
-      <div class="plan-content">
-
-        <h3>Goat Farming</h3>
-
-        <p>Discover our goat farming category and available information.</p>
-
-        <button onclick="showPlan('Goat Farming')">View Details</button>
-
-      </div>
-
-    </div>
-
-    <div class="plan">
-
-      <img src="https://images.unsplash.com/photo-1484557985045-edf25e08da73?w=600" alt="Sheep">
-
-      <div class="plan-content">
-
-        <h3>Sheep Farming</h3>
-
-        <p>Learn about sheep farming and its agricultural potential.</p>
-
-        <button onclick="showPlan('Sheep Farming')">View Details</button>
-
-      </div>
-
-    </div>
-
-    <div class="plan">
-
-      <img src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=600" alt="Poultry">
-
-      <div class="plan-content">
-
-        <h3>Poultry Farming</h3>
-
-        <p>Explore poultry farming and the different opportunities it offers.</p>
-
-        <button onclick="showPlan('Poultry Farming')">View Details</button>
-
-      </div>
-
-    </div>
-
-  </div>
-
-  <div class="notice">
-
-    <strong>Important:</strong> Investment amounts, durations,
-
-    operational arrangements and any potential returns are
-
-    pending confirmation. No profit or return is guaranteed.
-
-    Do not make payments until the relevant terms have been
-
-    published and verified.
-
-  </div>
-
-</section>
-
-<section id="about">
-
-  <div class="about">
-
-    <div class="section-heading">
-
-      <h2>About FarmArms</h2>
-
-    </div>
-
-    <p>
-
-      FarmArms is a livestock-focused agricultural platform
-
-      designed to make livestock opportunities easier to
-
-      explore and understand.
-
-    </p>
-
-    <p>
-
-      Our focus is on transparency, responsible agricultural
-
-      development and clear communication with our customers.
-
-    </p>
-
-  </div>
-
-</section>
-
-<section class="contact" id="contact">
-
-  <div class="section-heading">
-
-    <h2>Connect With FarmArms</h2>
-
-    <p>Have questions? Our customer support section is coming soon.</p>
-
-    <a href="#home" class="btn">Back to Home</a>
-
-  </div>
+  </p>
 
 </section>
 
@@ -796,71 +334,265 @@ footer a {
 
 <footer>
 
-  <div class="logo">FarmArms.</div>
-
-  <p>Growing Opportunities. Building Agriculture.</p>
-
-  <p>© 2026 FarmArms. All Rights Reserved.</p>
-
-  <p>Terms & Conditions | Privacy Policy | Payment Policy</p>
-
-  <p>All investment terms are subject to confirmation.</p>
+  © 2026 FARMARMS. All rights reserved.
 
 </footer>
 
-<div class="modal" id="planModal">
-
-  <div class="modal-box">
-
-    <button class="close" onclick="closePlan()">×</button>
-
-    <h2 id="planTitle">Livestock Details</h2>
-
-    <p>
-
-      Thank you for your interest in FarmArms.
-
-      Details, investment terms, minimum amounts and
-
-      payment arrangements for this category are
-
-      currently being prepared.
-
-    </p>
-
-    <p style="margin-top:15px;color:#d9b45c">
-
-      Investment terms pending confirmation.
-
-    </p>
-
-    <button class="btn" onclick="closePlan()">Close</button>
-
-  </div>
-
-</div>
-
 <script>
 
-function showPlan(name) {
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
 
-  document.getElementById("planTitle").textContent = name;
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
 
-  document.getElementById("planModal").style.display = "flex";
+let sb = null;
+
+let currentUser = null;
+
+if (
+
+  window.supabase &&
+
+  !SUPABASE_URL.startsWith("YOUR_")
+
+) {
+
+  sb = window.supabase.createClient(
+
+    SUPABASE_URL,
+
+    SUPABASE_ANON_KEY
+
+  );
 
 }
 
-function closePlan() {
+function showMessage(message) {
 
-  document.getElementById("planModal").style.display = "none";
+  document.getElementById("authMsg").textContent = message;
 
 }
 
-document.getElementById("planModal").addEventListener("click", function(e) {
+async function signup() {
 
-  if(e.target === this) closePlan();
+  if (!sb) {
 
-});
+    return showMessage("Database setup is not complete yet.");
+
+  }
+
+  const fullName = document.getElementById("name").value;
+
+  const phoneNumber = document.getElementById("phone").value;
+
+  const emailAddress = document.getElementById("email").value;
+
+  const passwordValue = document.getElementById("password").value;
+
+  const { error } = await sb.auth.signUp({
+
+    email: emailAddress,
+
+    password: passwordValue,
+
+    options: {
+
+      data: {
+
+        full_name: fullName,
+
+        phone: phoneNumber
+
+      }
+
+    }
+
+  });
+
+  showMessage(
+
+    error ? error.message :
+
+    "Account created. Check your email if confirmation is enabled."
+
+  );
+
+}
+
+async function login() {
+
+  if (!sb) {
+
+    return showMessage("Database setup is not complete yet.");
+
+  }
+
+  const emailAddress = document.getElementById("email").value;
+
+  const passwordValue = document.getElementById("password").value;
+
+  const { data, error } = await sb.auth.signInWithPassword({
+
+    email: emailAddress,
+
+    password: passwordValue
+
+  });
+
+  if (error) return showMessage(error.message);
+
+  currentUser = data.user;
+
+  showMessage("Signed in successfully.");
+
+  loadAccount();
+
+}
+
+async function logout() {
+
+  if (sb) await sb.auth.signOut();
+
+  currentUser = null;
+
+  document.getElementById("accountInfo").textContent = "You are signed out.";
+
+  document.getElementById("myApplications").innerHTML = "";
+
+}
+
+async function loadAccount() {
+
+  if (!sb || !currentUser) return;
+
+  document.getElementById("accountInfo").textContent =
+
+    "Signed in as " + currentUser.email;
+
+  const { data, error } = await sb
+
+    .from("applications")
+
+    .select("id,status,amount,created_at,projects(name)")
+
+    .eq("user_id", currentUser.id)
+
+    .order("created_at", { ascending: false });
+
+  if (error) return;
+
+  document.getElementById("myApplications").innerHTML =
+
+    (data || []).map(item => `
+
+      <div class="card">
+
+        <strong>${item.projects?.name || "Livestock Project"}</strong>
+
+        <p>Contribution: GH₵${item.amount}</p>
+
+        <p>Status: ${item.status}</p>
+
+      </div>
+
+    `).join("") || "<p>No applications yet.</p>";
+
+}
+
+async function loadProjects() {
+
+  if (!sb) return;
+
+  const { data, error } = await sb
+
+    .from("projects")
+
+    .select("*")
+
+    .eq("is_open", true);
+
+  if (error) return;
+
+  document.getElementById("projectsList").innerHTML =
+
+    (data || []).map(project => `
+
+      <div class="card">
+
+        <h3>${project.name}</h3>
+
+        <p>${project.description || ""}</p>
+
+        <p>Minimum: GH₵${project.minimum_amount}</p>
+
+        <p>Terms: ${project.terms_summary || "Contact administrator"}</p>
+
+        <button onclick="applyProject('${project.id}',${project.minimum_amount})">
+
+          Apply
+
+        </button>
+
+      </div>
+
+    `).join("") || "<p>No projects are currently available.</p>";
+
+}
+
+async function applyProject(projectId, minimum) {
+
+  if (!sb || !currentUser) {
+
+    return alert("Please sign in first.");
+
+  }
+
+  const enteredAmount = prompt(
+
+    "Enter your amount in GHS. Minimum: GH₵" + minimum
+
+  );
+
+  const amount = Number(enteredAmount);
+
+  if (!Number.isFinite(amount) || amount < minimum) {
+
+    return alert("Please enter a valid amount.");
+
+  }
+
+  const { error } = await sb.from("applications").insert({
+
+    user_id: currentUser.id,
+
+    project_id: projectId,
+
+    amount: amount,
+
+    status: "submitted"
+
+  });
+
+  if (error) return alert(error.message);
+
+  alert("Application submitted for administrator review.");
+
+  loadAccount();
+
+}
+
+if (sb) {
+
+  sb.auth.getUser().then(result => {
+
+    currentUser = result.data.user;
+
+    if (currentUser) loadAccount();
+
+  });
+
+  loadProjects();
+
+}
 
 </script>
 
