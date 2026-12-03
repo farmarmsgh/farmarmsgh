@@ -6,185 +6,231 @@
 
 <head>
 
-<meta charset="UTF-8">
+  <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>FARMARMS | Livestock Participation</title>
+  <meta name="theme-color" content="#10251b">
 
-<style>
+  <title>FARMARMS | Livestock Investment</title>
 
-:root {
+  <meta name="description" content="FARMARMS — Explore transparent livestock farming opportunities.">
 
-  --gold: #d6ad55;
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  --bg: #08090b;
+  <style>
 
-  --panel: #141519;
+    :root {
 
-  --line: #292b30;
+      --green:#10251b;
 
-  --muted: #a9adb6;
+      --green2:#193b2a;
 
-}
+      --gold:#d6ad55;
 
-* { box-sizing: border-box; }
+      --cream:#f6f4ed;
 
-body {
+      --white:#fff;
 
-  margin: 0;
+      --muted:#aeb9b0;
 
-  background: var(--bg);
+      --line:#304538;
 
-  color: white;
+      --red:#b94b4b;
 
-  font-family: Arial, sans-serif;
+    }
 
-}
+    * {box-sizing:border-box}
 
-header, main, footer {
+    body {
 
-  max-width: 1050px;
+      margin:0;
 
-  margin: auto;
+      font-family:Arial,sans-serif;
 
-  padding: 22px;
+      background:var(--green);
 
-}
+      color:var(--white);
 
-header {
+      line-height:1.6;
 
-  display: flex;
+    }
 
-  justify-content: space-between;
+    header {
 
-  align-items: center;
+      padding:17px 6%;
 
-  border-bottom: 1px solid var(--line);
+      display:flex;
 
-  flex-wrap: wrap;
+      justify-content:space-between;
 
-  gap: 12px;
+      align-items:center;
 
-}
+      border-bottom:1px solid var(--line);
 
-.brand {
+      position:sticky;
 
-  color: var(--gold);
+      top:0;
 
-  font-size: 24px;
+      z-index:10;
 
-  font-weight: bold;
+      background:rgba(16,37,27,.97);
 
-}
+    }
 
-nav a {
+    .logo {font-size:23px;font-weight:900;color:var(--gold);letter-spacing:1px}
 
-  color: white;
+    nav {display:flex;gap:18px;align-items:center}
 
-  text-decoration: none;
+    nav a {color:white;text-decoration:none;font-size:14px}
 
-  margin: 0 5px;
+    nav a:hover {color:var(--gold)}
 
-}
+    .hero {
 
-.hero { padding: 55px 22px; }
+      padding:85px 7%;
 
-.hero h1 {
+      min-height:460px;
 
-  font-size: clamp(34px, 6vw, 58px);
+      display:flex;
 
-  max-width: 700px;
+      align-items:center;
 
-}
+      background:linear-gradient(90deg,rgba(9,28,18,.97),rgba(9,28,18,.72));
 
-.gold { color: var(--gold); }
+    }
 
-.muted { color: var(--muted); }
+    .hero-content {max-width:700px}
 
-.grid {
+    .eyebrow {color:var(--gold);font-weight:bold;letter-spacing:2px}
 
-  display: grid;
+    h1 {font-size:clamp(38px,6vw,65px);line-height:1.08;margin:15px 0}
 
-  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    h2 {font-size:30px;margin:0 0 12px}
 
-  gap: 16px;
+    p {color:#d4ddd6}
 
-}
+    .btn {
 
-.card {
+      display:inline-block;
 
-  background: var(--panel);
+      padding:13px 20px;
 
-  border: 1px solid var(--line);
+      background:var(--gold);
 
-  border-radius: 14px;
+      color:#172319;
 
-  padding: 20px;
+      border:0;
 
-  margin: 12px 0;
+      border-radius:6px;
 
-}
+      font-weight:bold;
 
-button {
+      text-decoration:none;
 
-  background: var(--gold);
+      cursor:pointer;
 
-  color: #171717;
+      margin:7px 5px 7px 0;
 
-  border: 0;
+    }
 
-  border-radius: 8px;
+    .btn.secondary {background:transparent;color:var(--gold);border:1px solid var(--gold)}
 
-  padding: 13px 17px;
+    .section {padding:65px 7%}
 
-  font-weight: bold;
+    .section.light {background:var(--cream);color:#17251c}
 
-  cursor: pointer;
+    .section.light p {color:#526056}
 
-}
+    .section-heading {text-align:center;max-width:700px;margin:0 auto 35px}
 
-.ghost {
+    .cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
 
-  background: #25272d;
+    .card {
 
-  color: white;
+      background:var(--green2);
 
-}
+      padding:23px;
 
-.field {
+      border:1px solid var(--line);
 
-  width: 100%;
+      border-radius:12px;
 
-  padding: 13px;
+    }
 
-  margin: 8px 0 15px;
+    .light .card {background:white;color:#17251c;border:1px solid #e3e6df}
 
-  background: #090a0d;
+    .card h3 {margin-top:0;color:var(--gold)}
 
-  border: 1px solid var(--line);
+    .light .card h3 {color:#24583b}
 
-  border-radius: 8px;
+    .form-box {
 
-  color: white;
+      max-width:520px;
 
-}
+      margin:20px auto;
 
-section { margin: 35px 0; }
+      padding:25px;
 
-a { color: var(--gold); }
+      background:var(--green2);
 
-footer {
+      border-radius:12px;
 
-  border-top: 1px solid var(--line);
+      border:1px solid var(--line);
 
-  color: var(--muted);
+    }
 
-}
+    input,select,textarea {
 
-</style>
+      width:100%;
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+      padding:13px;
+
+      margin:7px 0 14px;
+
+      border:1px solid #52665a;
+
+      border-radius:6px;
+
+      background:#10251b;
+
+      color:white;
+
+      font-size:15px;
+
+    }
+
+    label {font-size:14px;color:#e2e9e3}
+
+    .hidden {display:none!important}
+
+    .notice {padding:12px;border-radius:6px;background:#263c2d;color:#e6eee7;margin:12px 0}
+
+    .error {background:#492727}
+
+    .project-card .amount {font-size:22px;color:var(--gold);font-weight:bold}
+
+    .small {font-size:13px;color:var(--muted)}
+
+    .status {font-weight:bold;color:var(--gold)}
+
+    footer {padding:30px 7%;border-top:1px solid var(--line);text-align:center;color:var(--muted)}
+
+    footer a {color:var(--gold)}
+
+    @media(max-width:650px) {
+
+      header {align-items:flex-start;gap:12px;flex-direction:column}
+
+      nav {flex-wrap:wrap;gap:13px}
+
+      .hero {padding:65px 7%;min-height:400px}
+
+      .section {padding:48px 6%}
+
+    }
+
+  </style>
 
 </head>
 
@@ -192,7 +238,7 @@ footer {
 
 <header>
 
-  <div class="brand">FARMARMS</div>
+  <div class="logo">FARMARMS</div>
 
   <nav>
 
@@ -208,47 +254,79 @@ footer {
 
 </header>
 
-<main>
-
 <section class="hero" id="home">
 
-  <p class="gold">LIVESTOCK PARTICIPATION PLATFORM</p>
+  <div class="hero-content">
 
-  <h1>Invest in Livestock. Build a Sustainable Future.</h1>
+    <div class="eyebrow">LIVESTOCK • AGRICULTURE • OPPORTUNITY</div>
 
-  <p class="muted">
+    <h1>Growing Agriculture. Building Opportunities.</h1>
 
-    Explore livestock projects, review their terms and
+    <p>
 
-    follow your participation through your personal account.
+      Explore livestock farming projects through FARMARMS.
 
-  </p>
+      Review each project's details, minimum participation amount
 
-  <a href="#projects"><button>Explore Projects</button></a>
+      and confirmed terms before making a decision.
 
-  <a href="#account"><button class="ghost">Customer Portal</button></a>
+    </p>
+
+    <a class="btn" href="#projects">Explore Projects</a>
+
+    <a class="btn secondary" href="#account">Create Account</a>
+
+  </div>
 
 </section>
 
-<section id="projects">
+<section class="section light">
 
-  <h2>Our Livestock Projects</h2>
+  <div class="section-heading">
 
-  <p class="muted">
+    <h2>Welcome to FARMARMS</h2>
 
-    Project availability and participation terms are subject
+    <p>
 
-    to administrator confirmation.
+      Our platform is designed to provide clear information about
 
-  </p>
+      livestock projects and their participation requirements.
 
-  <div id="projectsList" class="grid">
+    </p>
+
+  </div>
+
+  <div class="cards">
 
     <div class="card">
 
-      <h3>Projects loading...</h3>
+      <h3>Livestock Projects</h3>
 
-      <p class="muted">Connect the FARMARMS database to display projects.</p>
+      <p>Explore available farming projects and their published details.</p>
+
+    </div>
+
+    <div class="card">
+
+      <h3>Customer Accounts</h3>
+
+      <p>Register and access your account securely.</p>
+
+    </div>
+
+    <div class="card">
+
+      <h3>Transparent Records</h3>
+
+      <p>View your submitted applications and recorded payment status.</p>
+
+    </div>
+
+    <div class="card">
+
+      <h3>Account Support</h3>
+
+      <p>Contact our support team when you need assistance.</p>
 
     </div>
 
@@ -256,343 +334,603 @@ footer {
 
 </section>
 
-<section id="account" class="grid">
+<section class="section" id="projects">
 
-  <div class="card">
+  <div class="section-heading">
 
-    <h2>Customer Registration / Login</h2>
+    <h2>Available Projects</h2>
 
-    <label>Full Name</label>
-
-    <input id="name" class="field" placeholder="Enter your full name">
-
-    <label>Phone Number</label>
-
-    <input id="phone" class="field" placeholder="Enter your phone number">
-
-    <label>Email Address</label>
-
-    <input id="email" class="field" type="email" placeholder="Enter your email">
-
-    <label>Password</label>
-
-    <input id="password" class="field" type="password" placeholder="Enter password">
-
-    <button onclick="signup()">Create Account</button>
-
-    <button class="ghost" onclick="login()">Sign In</button>
-
-    <p id="authMsg" class="muted"></p>
+    <p>Review the project terms carefully. Projects without confirmed terms cannot accept applications.</p>
 
   </div>
 
-  <div class="card">
+  <div id="projectsList" class="cards">
 
-    <h2>My Account</h2>
-
-    <p id="accountInfo" class="muted">
-
-      Sign in to view your account and applications.
-
-    </p>
-
-    <div id="myApplications"></div>
-
-    <button class="ghost" onclick="logout()">Sign Out</button>
+    <div class="card"><p>Loading projects...</p></div>
 
   </div>
 
 </section>
 
-<section id="contact" class="card">
+<section class="section light" id="account">
 
-  <h2>Contact FARMARMS</h2>
+  <div class="section-heading">
 
-  <p>Customer Support</p>
+    <h2>Customer Account</h2>
 
-  <p>
+    <p>Create an account or sign in to manage your FARMARMS activity.</p>
 
-    <a href="mailto:ziddrisu341@gmail.com">
+  </div>
 
-      ziddrisu341@gmail.com
+  <div id="authArea" class="form-box">
 
-    </a>
+    <h3>Create an Account</h3>
 
-  </p>
+    <form id="signupForm">
 
-  <p class="muted">
+      <label>Full name</label>
 
-    Please review all project terms, risks and payment conditions
+      <input id="signupName" type="text" required placeholder="Your full name">
 
-    before participating. Returns are not guaranteed.
+      <label>Phone number</label>
 
-  </p>
+      <input id="signupPhone" type="tel" required placeholder="e.g. 0240000000">
+
+      <label>Email address</label>
+
+      <input id="signupEmail" type="email" required placeholder="Your email">
+
+      <label>Password</label>
+
+      <input id="signupPassword" type="password" required minlength="6" placeholder="At least 6 characters">
+
+      <button class="btn" type="submit">Create Account</button>
+
+    </form>
+
+    <hr style="border-color:#52665a;margin:25px 0">
+
+    <h3>Already have an account?</h3>
+
+    <form id="loginForm">
+
+      <label>Email address</label>
+
+      <input id="loginEmail" type="email" required placeholder="Your email">
+
+      <label>Password</label>
+
+      <input id="loginPassword" type="password" required placeholder="Your password">
+
+      <button class="btn" type="submit">Sign In</button>
+
+    </form>
+
+    <button class="btn secondary" id="resetPassword" type="button">Reset Password</button>
+
+    <div id="authMessage" class="notice hidden"></div>
+
+  </div>
+
+  <div id="dashboard" class="form-box hidden">
+
+    <h3>My Account</h3>
+
+    <p id="welcomeText"></p>
+
+    <div class="notice">
+
+      Your account dashboard displays records saved on the platform.
+
+      A submitted application or payment does not automatically mean
+
+      that an investment has been approved.
+
+    </div>
+
+    <h3>My Applications</h3>
+
+    <div id="myApplications"><p>Loading applications...</p></div>
+
+    <h3>My Payment Records</h3>
+
+    <div id="myPayments"><p>Loading payment records...</p></div>
+
+    <button class="btn secondary" id="logoutButton" type="button">Sign Out</button>
+
+  </div>
 
 </section>
 
-</main>
+<section class="section" id="contact">
+
+  <div class="section-heading">
+
+    <h2>Contact FARMARMS</h2>
+
+    <p>For account or project enquiries, contact our support team.</p>
+
+    <p><strong>Email:</strong> <a href="mailto:ziddrisu341@gmail.com" style="color:var(--gold)">ziddrisu341@gmail.com</a></p>
+
+  </div>
+
+</section>
 
 <footer>
 
-  © 2026 FARMARMS. All rights reserved.
+  <p>© <span id="year"></span> FARMARMS. All rights reserved.</p>
+
+  <p>
+
+    Participation is subject to verified project terms and applicable requirements.
+
+    Returns are not guaranteed. Review all risks, fees and conditions before making
+
+    any payment.
+
+  </p>
 
 </footer>
 
 <script>
 
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+  // Add your FARMARMS Supabase project details here.
 
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+  const SUPABASE_URL = "YOUR_FARMARMS_SUPABASE_URL";
 
-let sb = null;
+  const SUPABASE_KEY = "YOUR_FARMARMS_PUBLISHABLE_KEY";
 
-let currentUser = null;
+  let db = null;
 
-if (
+  let currentUser = null;
 
-  window.supabase &&
+  const $ = (id) => document.getElementById(id);
 
-  !SUPABASE_URL.startsWith("YOUR_")
+  function showMessage(message, isError = false) {
 
-) {
+    const box = $("authMessage");
 
-  sb = window.supabase.createClient(
+    box.textContent = message;
 
-    SUPABASE_URL,
+    box.classList.remove("hidden", "error");
 
-    SUPABASE_ANON_KEY
-
-  );
-
-}
-
-function showMessage(message) {
-
-  document.getElementById("authMsg").textContent = message;
-
-}
-
-async function signup() {
-
-  if (!sb) {
-
-    return showMessage("Database setup is not complete yet.");
+    if (isError) box.classList.add("error");
 
   }
 
-  const fullName = document.getElementById("name").value;
+  function escapeHTML(value) {
 
-  const phoneNumber = document.getElementById("phone").value;
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
 
-  const emailAddress = document.getElementById("email").value;
+      "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
 
-  const passwordValue = document.getElementById("password").value;
+    }[char]));
 
-  const { error } = await sb.auth.signUp({
+  }
 
-    email: emailAddress,
+  function money(value) {
 
-    password: passwordValue,
+    return "GH₵ " + Number(value || 0).toLocaleString("en-GH", {
 
-    options: {
+      minimumFractionDigits: 2,
 
-      data: {
+      maximumFractionDigits: 2
 
-        full_name: fullName,
+    });
 
-        phone: phoneNumber
+  }
 
-      }
+  function displayAuth() {
+
+    $("authArea").classList.toggle("hidden", !!currentUser);
+
+    $("dashboard").classList.toggle("hidden", !currentUser);
+
+  }
+
+  async function loadProjects() {
+
+    const container = $("projectsList");
+
+    if (!db) {
+
+      container.innerHTML = '<div class="card"><p>Connect the Supabase project to display available projects.</p></div>';
+
+      return;
 
     }
 
-  });
+    const { data, error } = await db
 
-  showMessage(
+      .from("projects")
 
-    error ? error.message :
+      .select("id,name,description,minimum_amount,terms_summary,terms_confirmed,is_open")
 
-    "Account created. Check your email if confirmation is enabled."
+      .eq("is_open", true)
 
-  );
+      .order("name");
 
-}
+    if (error) {
 
-async function login() {
+      container.innerHTML = '<div class="card"><p>Projects could not be loaded. Please try again later.</p></div>';
 
-  if (!sb) {
+      return;
 
-    return showMessage("Database setup is not complete yet.");
+    }
 
-  }
+    if (!data || data.length === 0) {
 
-  const emailAddress = document.getElementById("email").value;
+      container.innerHTML = '<div class="card"><p>There are currently no open projects. Please check again later.</p></div>';
 
-  const passwordValue = document.getElementById("password").value;
+      return;
 
-  const { data, error } = await sb.auth.signInWithPassword({
+    }
 
-    email: emailAddress,
+    container.innerHTML = data.map(project => `
 
-    password: passwordValue
+      <div class="card project-card">
 
-  });
+        <h3>${escapeHTML(project.name)}</h3>
 
-  if (error) return showMessage(error.message);
+        <p>${escapeHTML(project.description || "Project details will be provided by FARMARMS.")}</p>
 
-  currentUser = data.user;
+        <div class="amount">Minimum: ${money(project.minimum_amount)}</div>
 
-  showMessage("Signed in successfully.");
+        <p>${escapeHTML(project.terms_summary || "Project terms have not been published.")}</p>
 
-  loadAccount();
+        <p class="small">Terms: ${project.terms_confirmed ? "Confirmed" : "Pending confirmation"}</p>
 
-}
+        ${
 
-async function logout() {
+          project.terms_confirmed
 
-  if (sb) await sb.auth.signOut();
+            ? `<button class="btn apply-button" data-id="${escapeHTML(project.id)}">Apply</button>`
 
-  currentUser = null;
+            : `<button class="btn secondary" disabled>Applications unavailable</button>`
 
-  document.getElementById("accountInfo").textContent = "You are signed out.";
-
-  document.getElementById("myApplications").innerHTML = "";
-
-}
-
-async function loadAccount() {
-
-  if (!sb || !currentUser) return;
-
-  document.getElementById("accountInfo").textContent =
-
-    "Signed in as " + currentUser.email;
-
-  const { data, error } = await sb
-
-    .from("applications")
-
-    .select("id,status,amount,created_at,projects(name)")
-
-    .eq("user_id", currentUser.id)
-
-    .order("created_at", { ascending: false });
-
-  if (error) return;
-
-  document.getElementById("myApplications").innerHTML =
-
-    (data || []).map(item => `
-
-      <div class="card">
-
-        <strong>${item.projects?.name || "Livestock Project"}</strong>
-
-        <p>Contribution: GH₵${item.amount}</p>
-
-        <p>Status: ${item.status}</p>
+        }
 
       </div>
 
-    `).join("") || "<p>No applications yet.</p>";
+    `).join("");
 
-}
+    document.querySelectorAll(".apply-button").forEach(button => {
 
-async function loadProjects() {
+      button.addEventListener("click", () => applyToProject(button.dataset.id));
 
-  if (!sb) return;
-
-  const { data, error } = await sb
-
-    .from("projects")
-
-    .select("*")
-
-    .eq("is_open", true);
-
-  if (error) return;
-
-  document.getElementById("projectsList").innerHTML =
-
-    (data || []).map(project => `
-
-      <div class="card">
-
-        <h3>${project.name}</h3>
-
-        <p>${project.description || ""}</p>
-
-        <p>Minimum: GH₵${project.minimum_amount}</p>
-
-        <p>Terms: ${project.terms_summary || "Contact administrator"}</p>
-
-        <button onclick="applyProject('${project.id}',${project.minimum_amount})">
-
-          Apply
-
-        </button>
-
-      </div>
-
-    `).join("") || "<p>No projects are currently available.</p>";
-
-}
-
-async function applyProject(projectId, minimum) {
-
-  if (!sb || !currentUser) {
-
-    return alert("Please sign in first.");
+    });
 
   }
 
-  const enteredAmount = prompt(
+  async function applyToProject(projectId) {
 
-    "Enter your amount in GHS. Minimum: GH₵" + minimum
+    if (!currentUser) {
 
-  );
+      location.hash = "account";
 
-  const amount = Number(enteredAmount);
+      showMessage("Please sign in before applying.", true);
 
-  if (!Number.isFinite(amount) || amount < minimum) {
+      return;
 
-    return alert("Please enter a valid amount.");
+    }
+
+    const { data: project, error: projectError } = await db
+
+      .from("projects")
+
+      .select("id,name,minimum_amount,terms_confirmed,is_open")
+
+      .eq("id", projectId)
+
+      .single();
+
+    if (projectError || !project || !project.is_open || !project.terms_confirmed) {
+
+      alert("This project is not currently accepting applications.");
+
+      return;
+
+    }
+
+    const amountText = prompt(
+
+      "Enter your application amount in Ghana cedis. Minimum: " + money(project.minimum_amount)
+
+    );
+
+    if (amountText === null) return;
+
+    const amount = Number(amountText);
+
+    if (!Number.isFinite(amount) || amount < Number(project.minimum_amount)) {
+
+      alert("Please enter a valid amount at or above the project minimum.");
+
+      return;
+
+    }
+
+    const { error } = await db.from("applications").insert({
+
+      user_id: currentUser.id,
+
+      project_id: project.id,
+
+      amount,
+
+      status: "submitted"
+
+    });
+
+    if (error) {
+
+      alert("Your application could not be submitted: " + error.message);
+
+      return;
+
+    }
+
+    alert("Your application has been submitted. It must be reviewed before any payment or participation is confirmed.");
+
+    await loadDashboard();
 
   }
 
-  const { error } = await sb.from("applications").insert({
+  async function loadDashboard() {
 
-    user_id: currentUser.id,
+    if (!currentUser) return;
 
-    project_id: projectId,
+    const { data: profile } = await db
 
-    amount: amount,
+      .from("profiles")
 
-    status: "submitted"
+      .select("full_name")
+
+      .eq("id", currentUser.id)
+
+      .maybeSingle();
+
+    $("welcomeText").textContent =
+
+      "Welcome, " + (profile?.full_name || currentUser.email || "Customer");
+
+    const { data: applications, error: appError } = await db
+
+      .from("applications")
+
+      .select("id,amount,status,created_at,projects(name)")
+
+      .eq("user_id", currentUser.id)
+
+      .order("created_at", { ascending: false });
+
+    if (appError) {
+
+      $("myApplications").textContent = "Applications could not be loaded.";
+
+    } else if (!applications?.length) {
+
+      $("myApplications").textContent = "You have not submitted any applications yet.";
+
+    } else {
+
+      $("myApplications").innerHTML = applications.map(item => `
+
+        <div class="notice">
+
+          <strong>${escapeHTML(item.projects?.name || "Livestock project")}</strong><br>
+
+          Amount: ${money(item.amount)}<br>
+
+          Status: <span class="status">${escapeHTML(item.status)}</span>
+
+        </div>
+
+      `).join("");
+
+    }
+
+    const { data: payments, error: paymentError } = await db
+
+      .from("payments")
+
+      .select("amount,status,reference,created_at")
+
+      .eq("user_id", currentUser.id)
+
+      .order("created_at", { ascending: false });
+
+    if (paymentError) {
+
+      $("myPayments").textContent = "Payment records could not be loaded.";
+
+    } else if (!payments?.length) {
+
+      $("myPayments").textContent = "No payment records are available.";
+
+    } else {
+
+      $("myPayments").innerHTML = payments.map(payment => `
+
+        <div class="notice">
+
+          Amount: ${money(payment.amount)}<br>
+
+          Status: <span class="status">${escapeHTML(payment.status)}</span><br>
+
+          Reference: ${escapeHTML(payment.reference || "Not available")}
+
+        </div>
+
+      `).join("");
+
+    }
+
+  }
+
+  async function refreshSession() {
+
+    if (!db) return;
+
+    const { data } = await db.auth.getSession();
+
+    currentUser = data.session?.user || null;
+
+    displayAuth();
+
+    if (currentUser) await loadDashboard();
+
+  }
+
+  $("signupForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (!db) return showMessage("Supabase has not been connected yet.", true);
+
+    const fullName = $("signupName").value.trim();
+
+    const phone = $("signupPhone").value.trim();
+
+    const email = $("signupEmail").value.trim();
+
+    const password = $("signupPassword").value;
+
+    const { data, error } = await db.auth.signUp({
+
+      email,
+
+      password,
+
+      options: {
+
+        data: { full_name: fullName, phone }
+
+      }
+
+    });
+
+    if (error) return showMessage(error.message, true);
+
+    if (data.session) {
+
+      currentUser = data.user;
+
+      displayAuth();
+
+      await loadDashboard();
+
+      showMessage("Your account has been created.");
+
+    } else {
+
+      showMessage("Registration submitted. Check your email to confirm your account, then sign in.");
+
+    }
+
+    event.target.reset();
 
   });
 
-  if (error) return alert(error.message);
+  $("loginForm").addEventListener("submit", async event => {
 
-  alert("Application submitted for administrator review.");
+    event.preventDefault();
 
-  loadAccount();
+    if (!db) return showMessage("Supabase has not been connected yet.", true);
 
-}
+    const { data, error } = await db.auth.signInWithPassword({
 
-if (sb) {
+      email: $("loginEmail").value.trim(),
 
-  sb.auth.getUser().then(result => {
+      password: $("loginPassword").value
 
-    currentUser = result.data.user;
+    });
 
-    if (currentUser) loadAccount();
+    if (error) return showMessage(error.message, true);
+
+    currentUser = data.user;
+
+    displayAuth();
+
+    await loadDashboard();
+
+    showMessage("You are signed in.");
+
+    event.target.reset();
 
   });
 
-  loadProjects();
+  $("resetPassword").addEventListener("click", async () => {
 
-}
+    if (!db) return showMessage("Supabase has not been connected yet.", true);
+
+    const email = $("loginEmail").value.trim();
+
+    if (!email) return showMessage("Enter your email in the sign-in email field first.", true);
+
+    const { error } = await db.auth.resetPasswordForEmail(email, {
+
+      redirectTo: location.origin
+
+    });
+
+    if (error) return showMessage(error.message, true);
+
+    showMessage("Password reset instructions have been sent if the email is registered.");
+
+  });
+
+  $("logoutButton").addEventListener("click", async () => {
+
+    if (!db) return;
+
+    const { error } = await db.auth.signOut();
+
+    if (error) return alert(error.message);
+
+    currentUser = null;
+
+    displayAuth();
+
+    showMessage("You have signed out.");
+
+  });
+
+  $("year").textContent = new Date().getFullYear();
+
+  if (
+
+    SUPABASE_URL.startsWith("https://") &&
+
+    !SUPABASE_URL.includes("YOUR_") &&
+
+    SUPABASE_KEY &&
+
+    !SUPABASE_KEY.includes("YOUR_")
+
+  ) {
+
+    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    db.auth.onAuthStateChange((_event, session) => {
+
+      currentUser = session?.user || null;
+
+      displayAuth();
+
+      if (currentUser) loadDashboard();
+
+    });
+
+    refreshSession();
+
+    loadProjects();
+
+  } else {
+
+    loadProjects();
+
+  }
 
 </script>
 
