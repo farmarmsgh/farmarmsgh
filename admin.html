@@ -1,0 +1,767 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FARMARMS | Admin Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+
+:root {
+
+  --gold:#d6ad55;
+
+  --bg:#08090b;
+
+  --panel:#15171c;
+
+  --line:#303239;
+
+  --muted:#a9adb6;
+
+}
+
+* {box-sizing:border-box}
+
+body {
+
+  margin:0;
+
+  padding:20px;
+
+  background:var(--bg);
+
+  color:white;
+
+  font-family:Arial,sans-serif;
+
+}
+
+main {max-width:1050px;margin:auto}
+
+h1,.gold {color:var(--gold)}
+
+.card {
+
+  background:var(--panel);
+
+  border:1px solid var(--line);
+
+  border-radius:13px;
+
+  padding:20px;
+
+  margin:15px 0;
+
+}
+
+input,textarea {
+
+  display:block;
+
+  width:100%;
+
+  padding:13px;
+
+  margin:9px 0 15px;
+
+  border-radius:8px;
+
+  border:1px solid var(--line);
+
+  background:#090a0d;
+
+  color:white;
+
+}
+
+textarea {min-height:90px}
+
+button {
+
+  padding:11px 15px;
+
+  margin:4px;
+
+  border:0;
+
+  border-radius:7px;
+
+  background:var(--gold);
+
+  color:#171717;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+}
+
+.secondary {background:#303239;color:white}
+
+.danger {background:#9b3838;color:white}
+
+.muted {color:var(--muted)}
+
+.item {
+
+  border-bottom:1px solid var(--line);
+
+  padding:14px 0;
+
+  overflow-wrap:anywhere;
+
+}
+
+.hidden {display:none}
+
+.stats {
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+
+  gap:12px;
+
+}
+
+.stat {
+
+  background:#202228;
+
+  padding:18px;
+
+  border-radius:10px;
+
+}
+
+.stat strong {display:block;font-size:24px;color:var(--gold)}
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+<h1>FARMARMS ADMIN</h1>
+
+<p class="muted">Administrator control panel</p>
+
+<div class="card" id="loginPanel">
+
+  <h2>Administrator Login</h2>
+
+  <label>Email Address</label>
+
+  <input id="adminEmail" type="email" placeholder="Admin email">
+
+  <label>Password</label>
+
+  <input id="adminPassword" type="password" placeholder="Password">
+
+  <button onclick="adminLogin()">Sign In</button>
+
+  <p id="loginMessage" class="muted"></p>
+
+</div>
+
+<div id="dashboard" class="hidden">
+
+  <div class="card">
+
+    <h2>Welcome, Administrator</h2>
+
+    <p class="muted">Manage your FARMARMS platform.</p>
+
+    <button class="secondary" onclick="refreshDashboard()">Refresh</button>
+
+    <button class="danger" onclick="adminLogout()">Sign Out</button>
+
+  </div>
+
+  <section class="stats">
+
+    <div class="stat">
+
+      <span>Applications</span>
+
+      <strong id="totalApps">0</strong>
+
+    </div>
+
+    <div class="stat">
+
+      <span>Pending Applications</span>
+
+      <strong id="pendingApps">0</strong>
+
+    </div>
+
+    <div class="stat">
+
+      <span>Withdrawal Requests</span>
+
+      <strong id="totalWithdrawals">0</strong>
+
+    </div>
+
+  </section>
+
+  <div class="card">
+
+    <h2>Create Livestock Project</h2>
+
+    <label>Project Name</label>
+
+    <input id="projectName" placeholder="Example: Poultry Project">
+
+    <label>Description</label>
+
+    <textarea id="projectDescription"
+
+      placeholder="Describe the livestock project"></textarea>
+
+    <label>Minimum Participation Amount (GHS)</label>
+
+    <input id="projectMinimum" type="number" min="1">
+
+    <label>Confirmed Project Terms</label>
+
+    <textarea id="projectTerms"
+
+      placeholder="Enter accurate participation terms and risks"></textarea>
+
+    <label>
+
+      <input id="termsConfirmed" type="checkbox"
+
+        style="display:inline;width:auto">
+
+      I confirm these terms have been reviewed and approved.
+
+    </label>
+
+    <button onclick="createProject()">Create Project</button>
+
+    <p id="projectMessage" class="muted"></p>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Livestock Projects</h2>
+
+    <div id="projectsList">Loading...</div>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Customer Applications</h2>
+
+    <div id="applicationsList">Loading...</div>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Withdrawal Requests</h2>
+
+    <p class="muted">
+
+      Review each request against the actual available balance
+
+      and applicable withdrawal terms before approving a payout.
+
+      Marking a request as paid must only happen after funds are sent.
+
+    </p>
+
+    <div id="withdrawalsList">Loading...</div>
+
+  </div>
+
+</div>
+
+</main>
+
+<script>
+
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+
+let db = null;
+
+let currentAdmin = null;
+
+if (
+
+  window.supabase &&
+
+  !SUPABASE_URL.startsWith("YOUR_")
+
+) {
+
+  db = window.supabase.createClient(
+
+    SUPABASE_URL,
+
+    SUPABASE_ANON_KEY
+
+  );
+
+}
+
+function message(id,text) {
+
+  document.getElementById(id).textContent = text;
+
+}
+
+async function adminLogin() {
+
+  if (!db) {
+
+    return message("loginMessage","Supabase setup is not complete.");
+
+  }
+
+  const email = document.getElementById("adminEmail").value;
+
+  const password = document.getElementById("adminPassword").value;
+
+  const {data,error} = await db.auth.signInWithPassword({
+
+    email,
+
+    password
+
+  });
+
+  if (error) {
+
+    return message("loginMessage",error.message);
+
+  }
+
+  const {data:profile,error:profileError} = await db
+
+    .from("profiles")
+
+    .select("role")
+
+    .eq("id",data.user.id)
+
+    .single();
+
+  if (profileError || profile?.role !== "admin") {
+
+    await db.auth.signOut();
+
+    return message("loginMessage","Administrator access denied.");
+
+  }
+
+  currentAdmin = data.user;
+
+  document.getElementById("loginPanel").classList.add("hidden");
+
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  refreshDashboard();
+
+}
+
+async function adminLogout() {
+
+  if (db) await db.auth.signOut();
+
+  currentAdmin = null;
+
+  location.reload();
+
+}
+
+async function refreshDashboard() {
+
+  if (!currentAdmin) return;
+
+  await Promise.all([
+
+    loadProjects(),
+
+    loadApplications(),
+
+    loadWithdrawals()
+
+  ]);
+
+}
+
+async function loadProjects() {
+
+  const {data,error} = await db
+
+    .from("projects")
+
+    .select("*")
+
+    .order("created_at",{ascending:false});
+
+  if (error) {
+
+    document.getElementById("projectsList").textContent = error.message;
+
+    return;
+
+  }
+
+  document.getElementById("projectsList").innerHTML =
+
+    (data || []).map(p => `
+
+      <div class="item">
+
+        <h3>${escapeHTML(p.name)}</h3>
+
+        <p>${escapeHTML(p.description || "")}</p>
+
+        <p>Minimum: GH₵${p.minimum_amount}</p>
+
+        <p>Terms: ${escapeHTML(p.terms_summary || "Not provided")}</p>
+
+        <p>Status: ${p.is_open ? "Open" : "Closed"}</p>
+
+        <p>Terms confirmed: ${p.terms_confirmed ? "Yes" : "No"}</p>
+
+        <button onclick="toggleProject('${p.id}',${!p.is_open})">
+
+          ${p.is_open ? "Close Project" : "Open Project"}
+
+        </button>
+
+      </div>
+
+    `).join("") || "No projects created.";
+
+}
+
+async function createProject() {
+
+  if (!currentAdmin) return;
+
+  const name = document.getElementById("projectName").value.trim();
+
+  const description = document.getElementById("projectDescription").value.trim();
+
+  const minimum = Number(document.getElementById("projectMinimum").value);
+
+  const terms = document.getElementById("projectTerms").value.trim();
+
+  const confirmed = document.getElementById("termsConfirmed").checked;
+
+  if (!name || !description || !minimum || !terms || !confirmed) {
+
+    return message(
+
+      "projectMessage",
+
+      "Complete all fields and confirm that the terms have been reviewed."
+
+    );
+
+  }
+
+  const {error} = await db.from("projects").insert({
+
+    name,
+
+    description,
+
+    minimum_amount:minimum,
+
+    terms_summary:terms,
+
+    terms_confirmed:true,
+
+    is_open:false
+
+  });
+
+  if (error) {
+
+    return message("projectMessage",error.message);
+
+  }
+
+  message("projectMessage","Project created. It is closed until you open it.");
+
+  document.getElementById("projectName").value = "";
+
+  document.getElementById("projectDescription").value = "";
+
+  document.getElementById("projectMinimum").value = "";
+
+  document.getElementById("projectTerms").value = "";
+
+  document.getElementById("termsConfirmed").checked = false;
+
+  loadProjects();
+
+}
+
+async function toggleProject(id,isOpen) {
+
+  const {error} = await db
+
+    .from("projects")
+
+    .update({is_open:isOpen})
+
+    .eq("id",id);
+
+  if (error) return alert(error.message);
+
+  alert("Project updated.");
+
+  loadProjects();
+
+}
+
+async function loadApplications() {
+
+  const {data,error} = await db
+
+    .from("applications")
+
+    .select("id,amount,status,created_at,profiles(full_name,email,phone),projects(name)")
+
+    .order("created_at",{ascending:false});
+
+  if (error) {
+
+    document.getElementById("applicationsList").textContent = error.message;
+
+    return;
+
+  }
+
+  document.getElementById("totalApps").textContent = (data || []).length;
+
+  document.getElementById("pendingApps").textContent =
+
+    (data || []).filter(a => a.status === "submitted" ||
+
+      a.status === "paid_pending_review").length;
+
+  document.getElementById("applicationsList").innerHTML =
+
+    (data || []).map(a => `
+
+      <div class="item">
+
+        <strong>${escapeHTML(a.profiles?.full_name || "Customer")}</strong>
+
+        <p>Email: ${escapeHTML(a.profiles?.email || "Not available")}</p>
+
+        <p>Phone: ${escapeHTML(a.profiles?.phone || "Not available")}</p>
+
+        <p>Project: ${escapeHTML(a.projects?.name || "Project")}</p>
+
+        <p>Amount: GH₵${a.amount}</p>
+
+        <p>Status: ${escapeHTML(a.status)}</p>
+
+        ${a.status === "paid_pending_review" ? `
+
+          <button onclick="updateApplication('${a.id}','approved')">
+
+            Approve
+
+          </button>
+
+          <button class="danger" onclick="updateApplication('${a.id}','rejected')">
+
+            Reject
+
+          </button>
+
+        ` : ""}
+
+      </div>
+
+    `).join("") || "No applications received.";
+
+}
+
+async function updateApplication(id,status) {
+
+  const warning = status === "approved"
+
+    ? "Confirm that the payment was verified and the application meets your approved terms?"
+
+    : "Are you sure you want to reject this application?";
+
+  if (!confirm(warning)) return;
+
+  const {error} = await db
+
+    .from("applications")
+
+    .update({status})
+
+    .eq("id",id);
+
+  if (error) return alert(error.message);
+
+  alert("Application status updated.");
+
+  loadApplications();
+
+}
+
+async function loadWithdrawals() {
+
+  const {data,error} = await db
+
+    .from("withdrawal_requests")
+
+    .select("id,amount,status,created_at,profiles(full_name,email,phone)")
+
+    .order("created_at",{ascending:false});
+
+  if (error) {
+
+    document.getElementById("withdrawalsList").textContent = error.message;
+
+    return;
+
+  }
+
+  document.getElementById("totalWithdrawals").textContent =
+
+    (data || []).length;
+
+  document.getElementById("withdrawalsList").innerHTML =
+
+    (data || []).map(w => `
+
+      <div class="item">
+
+        <strong>${escapeHTML(w.profiles?.full_name || "Customer")}</strong>
+
+        <p>Email: ${escapeHTML(w.profiles?.email || "")}</p>
+
+        <p>Phone: ${escapeHTML(w.profiles?.phone || "")}</p>
+
+        <p>Requested amount: GH₵${w.amount}</p>
+
+        <p>Status: ${escapeHTML(w.status)}</p>
+
+        ${w.status === "pending" ? `
+
+          <button onclick="updateWithdrawal('${w.id}','under_review')">
+
+            Mark Under Review
+
+          </button>
+
+          <button class="danger" onclick="updateWithdrawal('${w.id}','rejected')">
+
+            Reject
+
+          </button>
+
+        ` : ""}
+
+        ${w.status === "approved" ? `
+
+          <button onclick="markPaid('${w.id}')">
+
+            Confirm Payout Sent
+
+          </button>
+
+        ` : ""}
+
+      </div>
+
+    `).join("") || "No withdrawal requests.";
+
+}
+
+async function updateWithdrawal(id,status) {
+
+  if (!confirm("Confirm this status update?")) return;
+
+  const {error} = await db
+
+    .from("withdrawal_requests")
+
+    .update({status})
+
+    .eq("id",id);
+
+  if (error) return alert(error.message);
+
+  alert("Withdrawal request updated.");
+
+  loadWithdrawals();
+
+}
+
+async function markPaid(id) {
+
+  if (!confirm("Have you actually sent the customer's funds?")) return;
+
+  const {error} = await db
+
+    .from("withdrawal_requests")
+
+    .update({status:"paid"})
+
+    .eq("id",id);
+
+  if (error) return alert(error.message);
+
+  alert("Payout recorded.");
+
+  loadWithdrawals();
+
+}
+
+function escapeHTML(value) {
+
+  return String(value).replace(/[&<>"']/g, char => ({
+
+    "&":"&amp;",
+
+    "<":"&lt;",
+
+    ">":"&gt;",
+
+    '"':"&quot;",
+
+    "'":"&#39;"
+
+  })[char]);
+
+}
+
+</script>
+
+</body>
+
+</html>
