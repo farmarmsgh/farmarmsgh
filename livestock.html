@@ -1,0 +1,209 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#123d28">
+
+<title>FARMARMS | Livestock Investment</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7f3;color:#18251c}
+
+header{background:#123d28;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+
+.logo{font-size:25px;font-weight:900;color:#e8c66b}
+
+nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
+
+.hero{padding:75px 7%;background:linear-gradient(120deg,#123d28,#27633e);color:white}
+
+.hero h1{font-size:42px;max-width:650px;margin:0 0 15px}
+
+.hero p{max-width:550px;line-height:1.7}
+
+.btn{display:inline-block;padding:13px 22px;border:0;border-radius:6px;background:#e8c66b;color:#173b28;font-weight:bold;text-decoration:none;cursor:pointer;margin:8px 5px 0 0}
+
+section{padding:45px 7%}
+
+h2{color:#17452e}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 15px #0000000d}
+
+.card h3{color:#205537}
+
+.card p{line-height:1.6;color:#59645c}
+
+form{max-width:450px;display:grid;gap:12px}
+
+input,select,textarea{width:100%;padding:13px;border:1px solid #ccd5cd;border-radius:6px;font:inherit}
+
+footer{background:#123d28;color:white;padding:25px 7%;text-align:center}
+
+#account{background:#eaf0e9}
+
+.small{font-size:13px;color:#657067}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">FARMARMS</div>
+
+<nav>
+
+<a href="#home">Home</a>
+
+<a href="#livestock">Livestock</a>
+
+<a href="#about">About</a>
+
+<a href="#account">Account</a>
+
+<a href="#contact">Contact</a>
+
+</nav>
+
+</header>
+
+<div class="hero" id="home">
+
+<h1>Build Your Future Through Livestock Investment</h1>
+
+<p>Welcome to FARMARMS. Explore livestock opportunities, submit an application and manage your investment journey through one platform.</p>
+
+<a class="btn" href="#livestock">Explore Livestock</a>
+
+<a class="btn" href="#account">Get Started</a>
+
+</div>
+
+<section id="about">
+
+<h2>Welcome to FARMARMS</h2>
+
+<p>FARMARMS is a livestock investment platform designed to connect customers with livestock investment opportunities. Applications and payments are subject to verification and approval.</p>
+
+</section>
+
+<section id="livestock">
+
+<h2>Livestock Opportunities</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Cattle Farming</h3>
+
+<p>Explore cattle farming opportunities through our livestock platform.</p>
+
+<button class="btn" onclick="choose('Cattle Farming')">Apply Now</button>
+
+</div>
+
+<div class="card">
+
+<h3>Goat Farming</h3>
+
+<p>Explore goat farming opportunities and submit an application.</p>
+
+<button class="btn" onclick="choose('Goat Farming')">Apply Now</button>
+
+</div>
+
+<div class="card">
+
+<h3>Sheep Farming</h3>
+
+<p>Explore sheep farming opportunities through FARMARMS.</p>
+
+<button class="btn" onclick="choose('Sheep Farming')">Apply Now</button>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="account">
+
+<h2>Customer Account</h2>
+
+<p>Create an account or sign in to access your customer dashboard.</p>
+
+<form id="authForm">
+
+<input id="name" placeholder="Full name">
+
+<input id="email" type="email" placeholder="Email address" required>
+
+<input id="password" type="password" placeholder="Password" required>
+
+<button class="btn" type="submit">Sign Up / Sign In</button>
+
+</form>
+
+<p id="status" class="small"></p>
+
+<div id="dashboard" hidden>
+
+<h3>Welcome to your FARMARMS account</h3>
+
+<p id="userEmail"></p>
+
+<button class="btn" onclick="logout()">Sign Out</button>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2>Contact FARMARMS</h2>
+
+<p>Email: ziddrisu341@gmail.com</p>
+
+</section>
+
+<footer>
+
+<p>© 2026 FARMARMS. All rights reserved.</p>
+
+<p>Livestock investment involves risks. Returns are not guaranteed.</p>
+
+</footer>
+
+<script>
+
+function choose(type){
+
+document.getElementById('status').textContent=
+
+'Selected: '+type+'. Please sign in to continue.';
+
+document.getElementById('account').scrollIntoView({behavior:'smooth'});
+
+}
+
+</script>
+
+</body>
+
+</html>
