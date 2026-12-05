@@ -36,8 +36,6 @@
 
       --line:#304538;
 
-      --red:#b94b4b;
-
     }
 
     * {box-sizing:border-box}
@@ -78,7 +76,17 @@
 
     }
 
-    .logo {font-size:23px;font-weight:900;color:var(--gold);letter-spacing:1px}
+    .logo {
+
+      font-size:23px;
+
+      font-weight:900;
+
+      color:var(--gold);
+
+      letter-spacing:1px;
+
+    }
 
     nav {display:flex;gap:18px;align-items:center}
 
@@ -134,7 +142,17 @@
 
     }
 
-    .btn.secondary {background:transparent;color:var(--gold);border:1px solid var(--gold)}
+    .btn.secondary {
+
+      background:transparent;
+
+      color:var(--gold);
+
+      border:1px solid var(--gold);
+
+    }
+
+    .btn:disabled {opacity:.5;cursor:not-allowed}
 
     .section {padding:65px 7%}
 
@@ -158,7 +176,15 @@
 
     }
 
-    .light .card {background:white;color:#17251c;border:1px solid #e3e6df}
+    .light .card {
+
+      background:white;
+
+      color:#17251c;
+
+      border:1px solid #e3e6df;
+
+    }
 
     .card h3 {margin-top:0;color:var(--gold)}
 
@@ -166,7 +192,7 @@
 
     .form-box {
 
-      max-width:520px;
+      max-width:650px;
 
       margin:20px auto;
 
@@ -204,7 +230,21 @@
 
     .hidden {display:none!important}
 
-    .notice {padding:12px;border-radius:6px;background:#263c2d;color:#e6eee7;margin:12px 0}
+    .notice {
+
+      padding:12px;
+
+      border-radius:6px;
+
+      background:#263c2d;
+
+      color:#e6eee7;
+
+      margin:12px 0;
+
+      overflow-wrap:anywhere;
+
+    }
 
     .error {background:#492727}
 
@@ -214,7 +254,19 @@
 
     .status {font-weight:bold;color:var(--gold)}
 
-    footer {padding:30px 7%;border-top:1px solid var(--line);text-align:center;color:var(--muted)}
+    .divider {border:0;border-top:1px solid #52665a;margin:25px 0}
+
+    footer {
+
+      padding:30px 7%;
+
+      border-top:1px solid var(--line);
+
+      text-align:center;
+
+      color:var(--muted);
+
+    }
 
     footer a {color:var(--gold)}
 
@@ -288,9 +340,9 @@
 
     <p>
 
-      Our platform is designed to provide clear information about
+      Our platform provides information about livestock projects,
 
-      livestock projects and their participation requirements.
+      participation requirements and customer account records.
 
     </p>
 
@@ -318,7 +370,7 @@
 
       <h3>Transparent Records</h3>
 
-      <p>View your submitted applications and recorded payment status.</p>
+      <p>View submitted applications and recorded payment status.</p>
 
     </div>
 
@@ -340,7 +392,13 @@
 
     <h2>Available Projects</h2>
 
-    <p>Review the project terms carefully. Projects without confirmed terms cannot accept applications.</p>
+    <p>
+
+      Review the project terms carefully. Projects without confirmed
+
+      terms cannot accept applications.
+
+    </p>
 
   </div>
 
@@ -388,7 +446,7 @@
 
     </form>
 
-    <hr style="border-color:#52665a;margin:25px 0">
+    <hr class="divider">
 
     <h3>Already have an account?</h3>
 
@@ -406,7 +464,11 @@
 
     </form>
 
-    <button class="btn secondary" id="resetPassword" type="button">Reset Password</button>
+    <button class="btn secondary" id="resetPassword" type="button">
+
+      Reset Password
+
+    </button>
 
     <div id="authMessage" class="notice hidden"></div>
 
@@ -420,23 +482,111 @@
 
     <div class="notice">
 
-      Your account dashboard displays records saved on the platform.
+      Your dashboard displays records saved on the platform.
 
-      A submitted application or payment does not automatically mean
+      Applications and payments are subject to review.
 
-      that an investment has been approved.
+      A payment does not automatically mean an investment has been approved.
 
     </div>
 
+    <hr class="divider">
+
     <h3>My Applications</h3>
 
-    <div id="myApplications"><p>Loading applications...</p></div>
+    <div id="myApplications">
+
+      <p>Loading applications...</p>
+
+    </div>
+
+    <hr class="divider">
 
     <h3>My Payment Records</h3>
 
-    <div id="myPayments"><p>Loading payment records...</p></div>
+    <div id="myPayments">
 
-    <button class="btn secondary" id="logoutButton" type="button">Sign Out</button>
+      <p>Loading payment records...</p>
+
+    </div>
+
+    <hr class="divider">
+
+    <h3>Request a Withdrawal</h3>
+
+    <p>
+
+      Submit a withdrawal request for administrator review.
+
+      Requests remain pending until an administrator makes a decision.
+
+    </p>
+
+    <form id="withdrawalForm">
+
+      <label>Withdrawal amount (GH₵)</label>
+
+      <input
+
+        id="withdrawalAmount"
+
+        type="number"
+
+        min="0.01"
+
+        step="0.01"
+
+        required
+
+        placeholder="Enter amount"
+
+      >
+
+      <label>Reason or additional details</label>
+
+      <textarea
+
+        id="withdrawalReason"
+
+        rows="3"
+
+        maxlength="1000"
+
+        placeholder="Enter any relevant details"
+
+      ></textarea>
+
+      <button class="btn" id="withdrawalButton" type="submit">
+
+        Submit Withdrawal Request
+
+      </button>
+
+    </form>
+
+    <div id="withdrawalMessage" class="notice hidden"></div>
+
+    <hr class="divider">
+
+    <h3>My Notifications</h3>
+
+    <div id="myInbox">
+
+      <p>Loading notifications...</p>
+
+    </div>
+
+    <button class="btn secondary" id="refreshDashboard" type="button">
+
+      Refresh Dashboard
+
+    </button>
+
+    <button class="btn secondary" id="logoutButton" type="button">
+
+      Sign Out
+
+    </button>
 
   </div>
 
@@ -450,7 +600,17 @@
 
     <p>For account or project enquiries, contact our support team.</p>
 
-    <p><strong>Email:</strong> <a href="mailto:ziddrisu341@gmail.com" style="color:var(--gold)">ziddrisu341@gmail.com</a></p>
+    <p>
+
+      <strong>Email:</strong>
+
+      <a href="mailto:ziddrisu341@gmail.com" style="color:var(--gold)">
+
+        ziddrisu341@gmail.com
+
+      </a>
+
+    </p>
 
   </div>
 
@@ -462,11 +622,11 @@
 
   <p>
 
-    Participation is subject to verified project terms and applicable requirements.
+    Participation is subject to verified project terms and applicable
 
-    Returns are not guaranteed. Review all risks, fees and conditions before making
+    requirements. Returns are not guaranteed. Review all risks, fees
 
-    any payment.
+    and conditions before making any payment.
 
   </p>
 
@@ -474,11 +634,11 @@
 
 <script>
 
-  // Add your FARMARMS Supabase project details here.
+  // FARMARMS Supabase connection
 
-  const SUPABASE_URL = "YOUR_FARMARMS_SUPABASE_URL";
+  const SUPABASE_URL = "https://ucpiqnoaakfebuvejqek.supabase.co";
 
-  const SUPABASE_KEY = "YOUR_FARMARMS_PUBLISHABLE_KEY";
+  const SUPABASE_KEY = "sb_publishable_gXM3KAg8YYiHrWDg9zRHHg_yDM17ypF";
 
   let db = null;
 
@@ -486,23 +646,19 @@
 
   const $ = (id) => document.getElementById(id);
 
-  function showMessage(message, isError = false) {
-
-    const box = $("authMessage");
-
-    box.textContent = message;
-
-    box.classList.remove("hidden", "error");
-
-    if (isError) box.classList.add("error");
-
-  }
-
   function escapeHTML(value) {
 
     return String(value ?? "").replace(/[&<>"']/g, char => ({
 
-      "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+      "&":"&amp;",
+
+      "<":"&lt;",
+
+      ">":"&gt;",
+
+      '"':"&quot;",
+
+      "'":"&#39;"
 
     }[char]));
 
@@ -520,6 +676,30 @@
 
   }
 
+  function showMessage(message, isError = false) {
+
+    const box = $("authMessage");
+
+    box.textContent = message;
+
+    box.classList.remove("hidden", "error");
+
+    if (isError) box.classList.add("error");
+
+  }
+
+  function showWithdrawalMessage(message, isError = false) {
+
+    const box = $("withdrawalMessage");
+
+    box.textContent = message;
+
+    box.classList.remove("hidden", "error");
+
+    if (isError) box.classList.add("error");
+
+  }
+
   function displayAuth() {
 
     $("authArea").classList.toggle("hidden", !!currentUser);
@@ -534,7 +714,9 @@
 
     if (!db) {
 
-      container.innerHTML = '<div class="card"><p>Connect the Supabase project to display available projects.</p></div>';
+      container.innerHTML =
+
+        '<div class="card"><p>FARMARMS connection is unavailable.</p></div>';
 
       return;
 
@@ -552,7 +734,9 @@
 
     if (error) {
 
-      container.innerHTML = '<div class="card"><p>Projects could not be loaded. Please try again later.</p></div>';
+      container.innerHTML =
+
+        '<div class="card"><p>Projects could not be loaded. Please try again later.</p></div>';
 
       return;
 
@@ -560,7 +744,9 @@
 
     if (!data || data.length === 0) {
 
-      container.innerHTML = '<div class="card"><p>There are currently no open projects. Please check again later.</p></div>';
+      container.innerHTML =
+
+        '<div class="card"><p>There are currently no open projects.</p></div>';
 
       return;
 
@@ -634,7 +820,9 @@
 
     const amountText = prompt(
 
-      "Enter your application amount in Ghana cedis. Minimum: " + money(project.minimum_amount)
+      "Enter your application amount in Ghana cedis. Minimum: " +
+
+      money(project.minimum_amount)
 
     );
 
@@ -645,6 +833,14 @@
     if (!Number.isFinite(amount) || amount < Number(project.minimum_amount)) {
 
       alert("Please enter a valid amount at or above the project minimum.");
+
+      return;
+
+    }
+
+    if (Math.round(amount * 100) !== amount * 100) {
+
+      alert("Please enter an amount with no more than two decimal places.");
 
       return;
 
@@ -670,15 +866,87 @@
 
     }
 
-    alert("Your application has been submitted. It must be reviewed before any payment or participation is confirmed.");
+    alert("Your application has been submitted. You can view its status in your dashboard.");
 
     await loadDashboard();
 
   }
 
+  async function payForApplication(applicationId, button) {
+
+    if (!currentUser) {
+
+      alert("Please sign in first.");
+
+      return;
+
+    }
+
+    const confirmed = confirm(
+
+      "Continue to Paystack to make payment for this application?"
+
+    );
+
+    if (!confirmed) return;
+
+    button.disabled = true;
+
+    button.textContent = "Connecting to Paystack...";
+
+    try {
+
+      const { data, error } = await db.functions.invoke("paystack-initialize", {
+
+        body: { application_id: applicationId }
+
+      });
+
+      if (error) throw error;
+
+      if (!data || !data.authorization_url) {
+
+        throw new Error(data?.error || "Paystack checkout could not be started.");
+
+      }
+
+      window.location.href = data.authorization_url;
+
+    } catch (error) {
+
+      alert("Payment could not be started: " + (error.message || "Please try again."));
+
+      button.disabled = false;
+
+      button.textContent = "Pay with Paystack";
+
+    }
+
+  }
+
+  function applicationStatusLabel(status) {
+
+    const labels = {
+
+      submitted: "Submitted — awaiting payment",
+
+      paid_pending_review: "Payment received — awaiting admin review",
+
+      approved: "Approved",
+
+      rejected: "Rejected",
+
+      pending: "Pending review"
+
+    };
+
+    return labels[status] || status;
+
+  }
+
   async function loadDashboard() {
 
-    if (!currentUser) return;
+    if (!currentUser || !db) return;
 
     const { data: profile } = await db
 
@@ -710,23 +978,53 @@
 
     } else if (!applications?.length) {
 
-      $("myApplications").textContent = "You have not submitted any applications yet.";
+      $("myApplications").textContent =
+
+        "You have not submitted any applications yet.";
 
     } else {
 
-      $("myApplications").innerHTML = applications.map(item => `
+      $("myApplications").innerHTML = applications.map(item => {
 
-        <div class="notice">
+        const canPay = item.status === "submitted";
 
-          <strong>${escapeHTML(item.projects?.name || "Livestock project")}</strong><br>
+        return `
 
-          Amount: ${money(item.amount)}<br>
+          <div class="notice">
 
-          Status: <span class="status">${escapeHTML(item.status)}</span>
+            <strong>${escapeHTML(item.projects?.name || "Livestock project")}</strong><br>
 
-        </div>
+            Amount: ${money(item.amount)}<br>
 
-      `).join("");
+            Status:
+
+            <span class="status">${escapeHTML(applicationStatusLabel(item.status))}</span>
+
+            ${
+
+              canPay
+
+                ? `<br><button class="btn pay-button" data-id="${escapeHTML(item.id)}">Pay with Paystack</button>`
+
+                : ""
+
+            }
+
+          </div>
+
+        `;
+
+      }).join("");
+
+      document.querySelectorAll(".pay-button").forEach(button => {
+
+        button.addEventListener("click", () =>
+
+          payForApplication(button.dataset.id, button)
+
+        );
+
+      });
 
     }
 
@@ -758,11 +1056,199 @@
 
           Status: <span class="status">${escapeHTML(payment.status)}</span><br>
 
-          Reference: ${escapeHTML(payment.reference || "Not available")}
+          Reference: ${escapeHTML(payment.reference || "Not available")}<br>
+
+          <span class="small">${escapeHTML(new Date(payment.created_at).toLocaleString())}</span>
 
         </div>
 
       `).join("");
+
+    }
+
+    await loadInbox();
+
+  }
+
+  async function loadInbox() {
+
+    if (!currentUser || !db) return;
+
+    const container = $("myInbox");
+
+    const { data: messages, error } = await db
+
+      .from("inbox_messages")
+
+      .select("id,title,message,is_read,created_at")
+
+      .eq("user_id", currentUser.id)
+
+      .order("created_at", { ascending: false });
+
+    if (error) {
+
+      container.textContent = "Notifications could not be loaded.";
+
+      return;
+
+    }
+
+    if (!messages || messages.length === 0) {
+
+      container.textContent = "You have no notifications yet.";
+
+      return;
+
+    }
+
+    container.innerHTML = messages.map(message => `
+
+      <div class="notice">
+
+        <strong>${escapeHTML(message.title)}</strong>
+
+        ${message.is_read ? "" : '<span class="status"> • NEW</span>'}
+
+        <p>${escapeHTML(message.message)}</p>
+
+        <small>${escapeHTML(new Date(message.created_at).toLocaleString())}</small>
+
+        ${
+
+          message.is_read
+
+            ? ""
+
+            : `<br><button class="btn secondary mark-read" data-id="${escapeHTML(message.id)}">Mark as read</button>`
+
+        }
+
+      </div>
+
+    `).join("");
+
+    container.querySelectorAll(".mark-read").forEach(button => {
+
+      button.addEventListener("click", async () => {
+
+        button.disabled = true;
+
+        const { error } = await db
+
+          .from("inbox_messages")
+
+          .update({ is_read: true })
+
+          .eq("id", button.dataset.id)
+
+          .eq("user_id", currentUser.id);
+
+        if (error) {
+
+          alert("Could not update notification.");
+
+          button.disabled = false;
+
+          return;
+
+        }
+
+        await loadInbox();
+
+      });
+
+    });
+
+  }
+
+  async function submitWithdrawal(event) {
+
+    event.preventDefault();
+
+    if (!currentUser) {
+
+      showWithdrawalMessage("Please sign in first.", true);
+
+      return;
+
+    }
+
+    const amount = Number($("withdrawalAmount").value);
+
+    const reason = $("withdrawalReason").value.trim();
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+
+      showWithdrawalMessage("Enter a valid withdrawal amount.", true);
+
+      return;
+
+    }
+
+    if (Math.round(amount * 100) !== amount * 100) {
+
+      showWithdrawalMessage("Use no more than two decimal places.", true);
+
+      return;
+
+    }
+
+    const confirmed = confirm(
+
+      "Submit this withdrawal request for administrator review?"
+
+    );
+
+    if (!confirmed) return;
+
+    const button = $("withdrawalButton");
+
+    button.disabled = true;
+
+    button.textContent = "Submitting...";
+
+    try {
+
+      const { data, error } = await db.functions.invoke("withdrawal-request", {
+
+        body: { amount, reason }
+
+      });
+
+      if (error) throw error;
+
+      if (!data || data.error) {
+
+        throw new Error(data?.error || "The request could not be submitted.");
+
+      }
+
+      $("withdrawalForm").reset();
+
+      showWithdrawalMessage(
+
+        "Your withdrawal request has been submitted and is pending administrator review."
+
+      );
+
+      await loadDashboard();
+
+    } catch (error) {
+
+      showWithdrawalMessage(
+
+        "Withdrawal request failed: " + (error.message || "Please try again."),
+
+        true
+
+      );
+
+    } finally {
+
+      button.disabled = false;
+
+      button.textContent = "Submit Withdrawal Request";
 
     }
 
@@ -772,13 +1258,25 @@
 
     if (!db) return;
 
-    const { data } = await db.auth.getSession();
+    const { data, error } = await db.auth.getSession();
+
+    if (error) {
+
+      console.error("Session error:", error.message);
+
+      return;
+
+    }
 
     currentUser = data.session?.user || null;
 
     displayAuth();
 
-    if (currentUser) await loadDashboard();
+    if (currentUser) {
+
+      await loadDashboard();
+
+    }
 
   }
 
@@ -786,7 +1284,7 @@
 
     event.preventDefault();
 
-    if (!db) return showMessage("Supabase has not been connected yet.", true);
+    if (!db) return showMessage("Supabase has not been connected.", true);
 
     const fullName = $("signupName").value.trim();
 
@@ -824,7 +1322,11 @@
 
     } else {
 
-      showMessage("Registration submitted. Check your email to confirm your account, then sign in.");
+      showMessage(
+
+        "Registration submitted. Check your email to confirm your account, then sign in."
+
+      );
 
     }
 
@@ -836,7 +1338,7 @@
 
     event.preventDefault();
 
-    if (!db) return showMessage("Supabase has not been connected yet.", true);
+    if (!db) return showMessage("Supabase has not been connected.", true);
 
     const { data, error } = await db.auth.signInWithPassword({
 
@@ -862,11 +1364,15 @@
 
   $("resetPassword").addEventListener("click", async () => {
 
-    if (!db) return showMessage("Supabase has not been connected yet.", true);
+    if (!db) return showMessage("Supabase has not been connected.", true);
 
     const email = $("loginEmail").value.trim();
 
-    if (!email) return showMessage("Enter your email in the sign-in email field first.", true);
+    if (!email) {
+
+      return showMessage("Enter your email in the sign-in email field first.", true);
+
+    }
 
     const { error } = await db.auth.resetPasswordForEmail(email, {
 
@@ -877,6 +1383,16 @@
     if (error) return showMessage(error.message, true);
 
     showMessage("Password reset instructions have been sent if the email is registered.");
+
+  });
+
+  $("withdrawalForm").addEventListener("submit", submitWithdrawal);
+
+  $("refreshDashboard").addEventListener("click", async () => {
+
+    await loadDashboard();
+
+    alert("Dashboard refreshed.");
 
   });
 
@@ -898,17 +1414,7 @@
 
   $("year").textContent = new Date().getFullYear();
 
-  if (
-
-    SUPABASE_URL.startsWith("https://") &&
-
-    !SUPABASE_URL.includes("YOUR_") &&
-
-    SUPABASE_KEY &&
-
-    !SUPABASE_KEY.includes("YOUR_")
-
-  ) {
+  if (window.supabase && SUPABASE_URL && SUPABASE_KEY) {
 
     db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -918,7 +1424,11 @@
 
       displayAuth();
 
-      if (currentUser) loadDashboard();
+      if (currentUser) {
+
+        loadDashboard();
+
+      }
 
     });
 
@@ -928,7 +1438,9 @@
 
   } else {
 
-    loadProjects();
+    $("projectsList").innerHTML =
+
+      '<div class="card"><p>FARMARMS could not connect. Please refresh the page.</p></div>';
 
   }
 
