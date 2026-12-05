@@ -2,154 +2,170 @@
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
+function respond(message: string, status = 200) {
+  return new Response(message, {
+    status,
+    headers: { "Content-Type": "text/plain" },
+  });
+}
+
+function constantTimeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+
+  let difference = 0;
+
+  for (let i = 0; i < a.length; i++) {
+    difference |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+
+  return difference === 0;
+}
+
 serve(async (req) => {
   if (req.method !== "POST") {
-    return new Response("Method not allowed", { status: 405 });
+    return respond("Method not allowed", 405);
   }
-
-  const secret = Deno.env.get("PAYSTACK_SECRET_KEY");
-
-  if (!secret) {
-    return new Response("Payment configuration missing", {
-      status: 500
-    });
-  }
-
-  // Read the original webhook body.
-  const body = await req.text();
-  const signature = req.headers.get("x-paystack-signature") || "";
-
-  // Verify Paystack's HMAC SHA-512 signature.
-  const cryptoKey = await crypto.subtle.importKey(
-    "raw",
-    new TextEncoder().encode(secret),
-    {
-      name: "HMAC",
-      hash: "SHA-512"
-    },
-    false,
-    ["sign"]
-  );
-
-  const signed = await crypto.subtle.sign(
-    "HMAC",
-    cryptoKey,
-    new TextEncoder().encode(body)
-  );
-
-  const expectedSignature = Array.from(
-    new Uint8Array(signed)
-  ).map(byte => byte.toString(16).padStart(2, "0")).join("");
-
-  if (signature !== expectedSignature) {
-    return new Response("Invalid signature", { status: 401 });
-  }
-
-  let event;
 
   try {
-    event = JSON.parse(body);
-  } catch {
-    return new Response("Invalid JSON", { status: 400 });
-  }
+    const secret = Deno.env.get("PAYSTACK_SECRET_KEY");
+    const supabaseUrl = Deno.env.get("SUPABASE_URL");
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 
-  // Only process successful charge events.
-  if (event.event !== "charge.success") {
-    return new Response("Event ignored");
-  }
+    if (!secret || !supabaseUrl || !serviceKey) {
+      return respond("Server configuration missing", 500);
+    }
 
-  const reference = event.data?.reference;
+    const body = await req.text();
+    const signature = req.headers.get("x-paystack-signature") || "";
 
-  if (!reference) {
-    return new Response("Missing transaction reference", {
-      status: 400
-    });
-  }
+    const cryptoKey = await crypto.subtle.importKey(
+      "raw",
+      new TextEncoder().encode(secret),
+      { name: "HMAC", hash: "SHA-512" },
+      false,
+      ["sign"]
+    );
 
-  // Independently verify the transaction with Paystack.
-  const verification = await fetch(
-    `https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`,
-    {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${secret}`
+    const signed = await crypto.subtle.sign(
+      "HMAC",
+      cryptoKey,
+      new TextEncoder().encode(body)
+    );
+
+    const expectedSignature = Array.from(
+      new Uint8Array(signed)
+    )
+      .map((byte) => byte.toString(16).padStart(2, "0"))
+      .join("");
+
+    if (!constantTimeEqual(signature, expectedSignature)) {
+      return respond("Invalid signature", 401);
+    }
+
+    let event;
+
+    try {
+      event = JSON.parse(body);
+    } catch {
+      return respond("Invalid JSON", 400);
+    }
+
+    if (event.event !== "charge.success") {
+      return respond("Event ignored");
+    }
+
+    const reference = event.data?.reference;
+
+    if (typeof reference !== "string" || !reference) {
+      return respond("Missing transaction reference", 400);
+    }
+
+    const verification = await fetch(
+      `https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${secret}`,
+        },
+      }
+    );
+
+    const result = await verification.json();
+
+    if (
+      !verification.ok ||
+      !result.status ||
+      result.data?.status !== "success" ||
+      result.data?.reference !== reference
+    ) {
+      return respond("Payment verification failed", 400);
+    }
+
+    const db = createClient(supabaseUrl, serviceKey);
+
+    const { data: payment, error: paymentError } = await db
+      .from("payments")
+      .select("id,application_id,user_id,amount,status")
+      .eq("reference", reference)
+      .single();
+
+    if (paymentError || !payment) {
+      console.error("Payment record not found:", paymentError);
+      return respond("Payment record not found", 404);
+    }
+
+    const expectedAmount = Math.round(Number(payment.amount) * 100);
+
+    if (
+      !Number.isFinite(expectedAmount) ||
+      Number(result.data.amount) !== expectedAmount ||
+      result.data.currency !== "GHS"
+    ) {
+      return respond("Payment amount or currency mismatch", 400);
+    }
+
+    if (payment.status !== "success") {
+      const { error: updatePaymentError } = await db
+        .from("payments")
+        .update({ status: "success" })
+        .eq("id", payment.id);
+
+      if (updatePaymentError) {
+        console.error("Payment update failed:", updatePaymentError);
+        return respond("Could not update payment", 500);
       }
     }
-  );
 
-  const result = await verification.json();
+    const { data: application, error: applicationError } = await db
+      .from("applications")
+      .select("id,status")
+      .eq("id", payment.application_id)
+      .single();
 
-  if (
-    !verification.ok ||
-    !result.status ||
-    result.data?.status !== "success"
-  ) {
-    return new Response("Payment verification failed", {
-      status: 400
-    });
+    if (applicationError || !application) {
+      console.error("Application lookup failed:", applicationError);
+      return respond("Application record not found", 500);
+    }
+
+    // Only move a submitted application into administrator review.
+    // Do not overwrite an existing admin decision.
+    if (application.status === "submitted") {
+      const { error: updateApplicationError } = await db
+        .from("applications")
+        .update({ status: "paid_pending_review" })
+        .eq("id", application.id)
+        .eq("status", "submitted");
+
+      if (updateApplicationError) {
+        console.error("Application update failed:", updateApplicationError);
+        return respond("Payment recorded; application update failed", 500);
+      }
+    }
+
+    return respond("Verified payment recorded", 200);
+
+  } catch (error) {
+    console.error("Webhook processing error:", error);
+    return respond("Webhook processing error", 500);
   }
-
-  // Connect using the server-side service role key.
-  const db = createClient(
-    Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
-  );
-
-  // Find the original payment record.
-  const { data: payment, error: paymentError } = await db
-    .from("payments")
-    .select("id, application_id, amount, status")
-    .eq("reference", reference)
-    .single();
-
-  if (paymentError || !payment) {
-    return new Response("Payment record not found", {
-      status: 404
-    });
-  }
-
-  // Check that the verified amount and currency match.
-  const expectedAmount = Math.round(Number(payment.amount) * 100);
-
-  if (
-    Number(result.data.amount) !== expectedAmount ||
-    result.data.currency !== "GHS"
-  ) {
-    return new Response("Payment amount or currency mismatch", {
-      status: 400
-    });
-  }
-
-  // Avoid processing the same successful payment twice.
-  if (payment.status === "success") {
-    return new Response("Payment already processed");
-  }
-
-  // Record the verified payment.
-  const { error: updatePaymentError } = await db
-    .from("payments")
-    .update({ status: "success" })
-    .eq("id", payment.id);
-
-  if (updatePaymentError) {
-    return new Response("Could not update payment", {
-      status: 500
-    });
-  }
-
-  // Move the application into administrator review.
-  const { error: updateApplicationError } = await db
-    .from("applications")
-    .update({ status: "paid_pending_review" })
-    .eq("id", payment.application_id);
-
-  if (updateApplicationError) {
-    return new Response("Payment recorded; application update failed", {
-      status: 500
-    });
-  }
-
-  return new Response("Verified payment recorded", {
-    status: 200
-  });
 });
